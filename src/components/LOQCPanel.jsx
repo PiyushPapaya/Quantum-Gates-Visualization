@@ -245,10 +245,29 @@ const gateToLOQC = {
 };
 
 // LOQC Panel Component
-const LOQCPanel = memo(({ stepPhase, currentGates, translations, language }) => {
+const LOQCPanel = memo(({ stepPhase, currentGates, translations, language, isDark = false }) => {
   const [isExpanded, setIsExpanded] = useState(false);
   const t = translations;
   const isDE = language === 'de';
+
+  // Theme classes
+  const theme = {
+    card: isDark ? 'bg-gray-900 border-gray-800' : 'bg-white border-gray-200',
+    header: isDark 
+      ? 'from-purple-900/50 to-indigo-900/50 hover:from-purple-900/70 hover:to-indigo-900/70'
+      : 'from-purple-50 to-indigo-50 hover:from-purple-100 hover:to-indigo-100',
+    text: isDark ? 'text-gray-100' : 'text-gray-900',
+    textMuted: isDark ? 'text-gray-400' : 'text-gray-500',
+    textSubtle: isDark ? 'text-gray-500' : 'text-gray-600',
+    border: isDark ? 'border-gray-700' : 'border-gray-100',
+    badge: isDark ? 'text-purple-400 bg-purple-900/50' : 'text-purple-600 bg-purple-100',
+    iconColor: isDark ? 'text-purple-400' : 'text-purple-600',
+    infoBox: isDark ? 'bg-blue-900/30 border-blue-800' : 'bg-blue-50 border-blue-100',
+    infoText: isDark ? 'text-blue-300' : 'text-blue-800',
+    svgBg: isDark ? 'bg-gray-800' : 'bg-gray-50',
+    gateCard: isDark ? 'bg-gray-800 border-gray-700' : 'bg-white border-gray-200',
+    gateTag: isDark ? 'bg-indigo-900/50 text-indigo-300' : 'bg-indigo-100 text-indigo-700',
+  };
 
   // Determine active gates based on step phase
   const getActiveGates = () => {
@@ -263,36 +282,36 @@ const LOQCPanel = memo(({ stepPhase, currentGates, translations, language }) => 
   const activeGates = getActiveGates();
 
   return (
-    <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+    <div className={`${theme.card} rounded-xl sm:rounded-2xl border shadow-sm overflow-hidden`}>
       {/* Toggle Header */}
       <button
         onClick={() => setIsExpanded(!isExpanded)}
-        className="w-full px-4 py-3 flex items-center justify-between bg-gradient-to-r from-purple-50 to-indigo-50 hover:from-purple-100 hover:to-indigo-100 transition-colors"
+        className={`w-full px-3 sm:px-4 py-2 sm:py-3 flex items-center justify-between bg-gradient-to-r ${theme.header} transition-colors`}
       >
         <div className="flex items-center gap-2">
-          <Lightbulb className="w-4 h-4 text-purple-600" />
-          <span className="text-sm font-semibold text-gray-900">
+          <Lightbulb className={`w-4 h-4 ${theme.iconColor}`} />
+          <span className={`text-xs sm:text-sm font-semibold ${theme.text}`}>
             {t.loqcTitle || 'Optische Implementierung (LOQC)'}
           </span>
         </div>
         <div className="flex items-center gap-2">
-          <span className="text-xs text-purple-600 bg-purple-100 px-2 py-0.5 rounded-full">
+          <span className={`text-xs ${theme.badge} px-2 py-0.5 rounded-full hidden sm:inline`}>
             {t.loqcLabel || 'Linear Optical QC'}
           </span>
           {isExpanded ? (
-            <ChevronUp className="w-4 h-4 text-gray-500" />
+            <ChevronUp className={`w-4 h-4 ${theme.textMuted}`} />
           ) : (
-            <ChevronDown className="w-4 h-4 text-gray-500" />
+            <ChevronDown className={`w-4 h-4 ${theme.textMuted}`} />
           )}
         </div>
       </button>
 
       {/* Expanded Content */}
       {isExpanded && (
-        <div className="p-4 border-t border-gray-100">
+        <div className={`p-3 sm:p-4 border-t ${theme.border}`}>
           {/* Info Box */}
-          <div className="bg-blue-50 border border-blue-100 rounded-lg p-3 mb-4">
-            <p className="text-xs text-blue-800 leading-relaxed">
+          <div className={`${theme.infoBox} border rounded-lg p-2 sm:p-3 mb-3 sm:mb-4`}>
+            <p className={`text-xs ${theme.infoText} leading-relaxed`}>
               {isDE 
                 ? '💡 In LOQC werden Qubits durch Photonen-Polarisation kodiert: |0⟩ = |H⟩ (horizontal), |1⟩ = |V⟩ (vertikal). Quantengatter werden durch optische Elemente realisiert.'
                 : '💡 In LOQC, qubits are encoded in photon polarization: |0⟩ = |H⟩ (horizontal), |1⟩ = |V⟩ (vertical). Quantum gates are realized using optical elements.'
@@ -302,13 +321,13 @@ const LOQCPanel = memo(({ stepPhase, currentGates, translations, language }) => 
 
           {/* Active Gates Visualization */}
           {activeGates.length > 0 ? (
-            <div className="space-y-4">
-              <h4 className="text-xs font-semibold text-gray-700 uppercase tracking-wide">
+            <div className="space-y-3 sm:space-y-4">
+              <h4 className={`text-xs font-semibold ${theme.textSubtle} uppercase tracking-wide`}>
                 {isDE ? 'Aktive Gatter in diesem Schritt' : 'Active Gates in This Step'}
               </h4>
               
               {/* SVG Optical Circuit */}
-              <div className="bg-gray-50 rounded-xl p-4 overflow-x-auto">
+              <div className={`${theme.svgBg} rounded-lg sm:rounded-xl p-3 sm:p-4 overflow-x-auto`}>
                 <svg width={Math.max(400, activeGates.length * 120 + 100)} height="140" viewBox={`0 0 ${Math.max(400, activeGates.length * 120 + 100)} 140`}>
                   {/* Photon beam line */}
                   <line 
@@ -340,24 +359,24 @@ const LOQCPanel = memo(({ stepPhase, currentGates, translations, language }) => 
               </div>
 
               {/* Gate Descriptions */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3">
                 {[...new Set(activeGates)].map((gate, idx) => {
                   const gateInfo = gateToLOQC[gate];
                   if (!gateInfo) return null;
                   return (
-                    <div key={idx} className="bg-white border border-gray-200 rounded-lg p-3">
+                    <div key={idx} className={`${theme.gateCard} border rounded-lg p-2 sm:p-3`}>
                       <div className="flex items-center gap-2 mb-1">
-                        <span className="w-6 h-6 bg-indigo-100 text-indigo-700 rounded flex items-center justify-center text-xs font-bold">
+                        <span className={`w-5 h-5 sm:w-6 sm:h-6 ${theme.gateTag} rounded flex items-center justify-center text-xs font-bold`}>
                           {gate}
                         </span>
-                        <span className="text-sm font-medium text-gray-900">
+                        <span className={`text-xs sm:text-sm font-medium ${theme.text}`}>
                           {gateInfo.name}
                         </span>
                       </div>
-                      <p className="text-xs text-indigo-600 mb-1">
+                      <p className={`text-xs ${isDark ? 'text-indigo-400' : 'text-indigo-600'} mb-1`}>
                         → {isDE ? gateInfo.optical : gateInfo.opticalEN}
                       </p>
-                      <p className="text-xs text-gray-600">
+                      <p className={`text-xs ${theme.textSubtle}`}>
                         {isDE ? gateInfo.description : gateInfo.descriptionEN}
                       </p>
                     </div>
@@ -366,8 +385,8 @@ const LOQCPanel = memo(({ stepPhase, currentGates, translations, language }) => 
               </div>
             </div>
           ) : (
-            <div className="text-center py-6 text-gray-500">
-              <p className="text-sm">
+            <div className={`text-center py-4 sm:py-6 ${theme.textMuted}`}>
+              <p className="text-xs sm:text-sm">
                 {stepPhase === 'init' 
                   ? (isDE ? 'Initialisierung: Photon wird erzeugt' : 'Initialization: Photon is generated')
                   : (isDE ? 'Messung: Photon wird detektiert' : 'Measurement: Photon is detected')
@@ -377,26 +396,26 @@ const LOQCPanel = memo(({ stepPhase, currentGates, translations, language }) => 
           )}
 
           {/* Legend */}
-          <div className="mt-4 pt-4 border-t border-gray-100">
-            <h4 className="text-xs font-semibold text-gray-700 uppercase tracking-wide mb-3">
+          <div className={`mt-3 sm:mt-4 pt-3 sm:pt-4 border-t ${theme.border}`}>
+            <h4 className={`text-xs font-semibold ${theme.textSubtle} uppercase tracking-wide mb-2 sm:mb-3`}>
               {t.loqcLegend || 'Optische Komponenten'}
             </h4>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-2 text-xs">
-              <div className="flex items-center gap-2">
-                <div className="w-6 h-4 bg-blue-100 border border-blue-300 rounded" />
-                <span className="text-gray-600">λ/2 {isDE ? 'Wellenplatte' : 'Wave Plate'}</span>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 sm:gap-2 text-xs">
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                <div className={`w-5 h-3 sm:w-6 sm:h-4 ${isDark ? 'bg-blue-900/50 border-blue-500' : 'bg-blue-100 border-blue-300'} border rounded`} />
+                <span className={theme.textSubtle}>λ/2</span>
               </div>
-              <div className="flex items-center gap-2">
-                <div className="w-4 h-4 bg-amber-100 border border-amber-400 rotate-45" />
-                <span className="text-gray-600">{isDE ? 'Strahlteiler' : 'Beam Splitter'}</span>
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                <div className={`w-3 h-3 sm:w-4 sm:h-4 ${isDark ? 'bg-amber-900/50 border-amber-500' : 'bg-amber-100 border-amber-400'} border rotate-45`} />
+                <span className={theme.textSubtle}>PBS</span>
               </div>
-              <div className="flex items-center gap-2">
-                <div className="w-4 h-4 bg-purple-100 border border-purple-400 rounded-sm rotate-45" />
-                <span className="text-gray-600">{isDE ? 'Kristall' : 'Crystal'}</span>
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                <div className={`w-3 h-3 sm:w-4 sm:h-4 ${isDark ? 'bg-purple-900/50 border-purple-500' : 'bg-purple-100 border-purple-400'} border rounded-sm rotate-45`} />
+                <span className={theme.textSubtle}>χ²</span>
               </div>
-              <div className="flex items-center gap-2">
-                <div className="w-4 h-4 bg-gray-800 rounded-sm" />
-                <span className="text-gray-600">{isDE ? 'Detektor' : 'Detector'}</span>
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                <div className="w-3 h-3 sm:w-4 sm:h-4 bg-gray-800 rounded-sm" />
+                <span className={theme.textSubtle}>D</span>
               </div>
             </div>
           </div>

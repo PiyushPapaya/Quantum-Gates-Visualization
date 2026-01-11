@@ -14,3 +14,15 @@ body {
 code {
   font-family: 'Courier New', monospace;
 }
+
+/* Dark-mode overrides for KaTeX (math rendering) */
+.dark-katex .katex,
+.dark-katex .katex * {
+  color: #ffffff !important;
+  fill: #ffffff !important;
+}
+
+/* Ensure SVG elements inside KaTeX also invert */
+.dark-katex .katex svg {
+  filter: brightness(1.2) contrast(1.1);
+}

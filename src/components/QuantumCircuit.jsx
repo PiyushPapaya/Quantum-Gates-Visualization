@@ -1,10 +1,14 @@
 import React from 'react';
 
-const QuantumCircuit = ({ numQubits, step, totalSteps, searchTarget, optimalIterations }) => {
+const QuantumCircuit = ({ numQubits, step, totalSteps, searchTarget, optimalIterations, isDark = false }) => {
   const lineSpacing = 45;
   const startY = 35;
   const gateSize = 32;
   const startX = 60;
+  
+  // Theme colors
+  const lineColor = isDark ? '#4b5563' : '#cbd5e1';
+  const labelColor = isDark ? '#9ca3af' : '#64748b';
   
   const gates = [];
   let currentX = startX;
@@ -113,13 +117,13 @@ const QuantumCircuit = ({ numQubits, step, totalSteps, searchTarget, optimalIter
                 y1={y}
                 x2={svgWidth - 15}
                 y2={y}
-                stroke="#cbd5e1"
+                stroke={lineColor}
                 strokeWidth="2"
               />
               <text
                 x="8"
                 y={y + 4}
-                fill="#64748b"
+                fill={labelColor}
                 fontSize="11"
                 fontFamily="ui-monospace, monospace"
               >
@@ -217,7 +221,7 @@ const QuantumCircuit = ({ numQubits, step, totalSteps, searchTarget, optimalIter
                 <text
                   x={gate.x}
                   y={minY - 12}
-                  fill="#64748b"
+                  fill={labelColor}
                   fontSize="9"
                   textAnchor="middle"
                   fontFamily="ui-sans-serif, system-ui, sans-serif"

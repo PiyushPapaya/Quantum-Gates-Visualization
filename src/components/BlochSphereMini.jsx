@@ -106,7 +106,8 @@ const BlochSphereMini = memo(({
   phi = 0, 
   isEntangled = false, 
   stepPhase,
-  translations 
+  translations,
+  isDark = false
 }) => {
   const t = translations;
   
@@ -119,35 +120,43 @@ const BlochSphereMini = memo(({
     return 'ψ';
   };
 
+  // Theme classes
+  const theme = {
+    card: isEntangled 
+      ? (isDark ? 'bg-amber-900/30 border-amber-700' : 'bg-amber-50 border-amber-200')
+      : (isDark ? 'bg-gray-900 border-gray-800' : 'bg-white border-gray-200'),
+    header: isEntangled
+      ? (isDark ? 'bg-amber-900/50 border-amber-700' : 'bg-amber-100 border-amber-200')
+      : (isDark ? 'bg-gray-800 border-gray-700' : 'bg-gray-50 border-gray-100'),
+    headerText: isDark ? 'text-gray-200' : 'text-gray-700',
+    stateText: isEntangled ? (isDark ? 'text-amber-400' : 'text-amber-600') : 'text-blue-500',
+    entangledBg: isDark ? 'from-amber-900/30 to-amber-900/50' : 'from-amber-50 to-amber-100',
+    entangledText: isDark ? 'text-amber-400' : 'text-amber-700',
+    footer: isDark ? 'bg-gray-800 border-gray-700' : 'bg-gray-50 border-gray-100',
+    footerText: isDark ? 'text-gray-400' : 'text-gray-500',
+  };
+
   return (
-    <div className={`rounded-xl border overflow-hidden ${
-      isEntangled 
-        ? 'bg-amber-50 border-amber-200' 
-        : 'bg-white border-gray-200'
-    }`}>
+    <div className={`rounded-xl border overflow-hidden ${theme.card}`}>
       {/* Header */}
-      <div className={`px-3 py-1.5 border-b ${
-        isEntangled ? 'bg-amber-100 border-amber-200' : 'bg-gray-50 border-gray-100'
-      }`}>
+      <div className={`px-2 sm:px-3 py-1 sm:py-1.5 border-b ${theme.header}`}>
         <div className="flex items-center justify-between">
-          <span className="text-xs font-semibold text-gray-700">
+          <span className={`text-xs font-semibold ${theme.headerText}`}>
             q{qubitIndex}
           </span>
-          <span className={`text-xs font-mono ${
-            isEntangled ? 'text-amber-600' : 'text-blue-600'
-          }`}>
+          <span className={`text-xs font-mono ${theme.stateText}`}>
             {getStateLabel()}
           </span>
         </div>
       </div>
 
       {/* 3D Canvas */}
-      <div className="h-32 relative">
+      <div className="h-24 sm:h-32 relative">
         {isEntangled ? (
-          <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-b from-amber-50 to-amber-100">
+          <div className={`absolute inset-0 flex items-center justify-center bg-gradient-to-b ${theme.entangledBg}`}>
             <div className="text-center px-2">
-              <div className="text-2xl mb-1">⚡</div>
-              <p className="text-xs text-amber-700 leading-tight">
+              <div className="text-xl sm:text-2xl mb-1">⚡</div>
+              <p className={`text-xs ${theme.entangledText} leading-tight`}>
                 {t.entangledHint || 'Verschränkt'}
               </p>
             </div>
@@ -166,8 +175,8 @@ const BlochSphereMini = memo(({
 
       {/* Footer with angles */}
       {!isEntangled && (
-        <div className="px-2 py-1 bg-gray-50 border-t border-gray-100">
-          <div className="flex justify-between text-xs text-gray-500 font-mono">
+        <div className={`px-2 py-1 border-t ${theme.footer}`}>
+          <div className={`flex justify-between text-xs ${theme.footerText} font-mono`}>
             <span>θ={((theta / Math.PI) * 180).toFixed(0)}°</span>
             <span>φ={((phi / Math.PI) * 180).toFixed(0)}°</span>
           </div>
