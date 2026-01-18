@@ -1,13 +1,13 @@
 export const translations = {
   de: {
     // Header
-    title: "Grover's Suchalgorithmus",
+    title: "Grovers Suchalgorithmus",
     subtitle: "Quantensuche visualisiert",
     
-    // Was ist Grover? (NEU - ganz oben erklärt)
+    // Was ist Grover?
     groverIntro: "Was macht dieser Algorithmus?",
-    groverExplanation: "Stell dir vor, du suchst eine bestimmte Telefonnummer in einem Telefonbuch mit 1000 Einträgen. Klassisch musst du im Schnitt 500 Einträge durchgehen. Grovers Algorithmus findet die Nummer in nur etwa 30 Schritten. Das ist der Quantenvorteil.",
-    groverHowItWorks: "Wie funktioniert das? Der Algorithmus nutzt zwei Tricks: Erst bringt er alle möglichen Antworten gleichzeitig in Betracht (Superposition). Dann verstärkt er Schritt für Schritt die richtige Antwort, bis sie am wahrscheinlichsten wird.",
+    groverExplanation: "Stell dir vor, du suchst eine bestimmte Telefonnummer in einem Telefonbuch mit 1000 Einträgen. Normalerweise musst du im Schnitt 500 Einträge durchgehen. Grovers Algorithmus findet die Nummer in nur etwa 30 Schritten. Das ist der Quantenvorteil.",
+    groverHowItWorks: "Der Algorithmus nutzt zwei Tricks: Erst bringt er alle möglichen Antworten gleichzeitig in Betracht (Superposition). Dann verstärkt er schrittweise die richtige Antwort, bis sie am wahrscheinlichsten wird.",
     
     // Configuration
     configuration: "Konfiguration",
@@ -25,17 +25,17 @@ export const translations = {
     measurement: "Messung",
     iteration: "Durchlauf",
     
-    // Step descriptions - EINFACH UND VERSTÄNDLICH
+    // Step descriptions
     initDescription: "Alle Qubits starten bei 0. Das ist unser Ausgangspunkt, wie bei einem Computer der gerade eingeschaltet wurde.",
-    superpositionDescription: "Jetzt passiert etwas Besonderes: Jedes Qubit ist gleichzeitig 0 UND 1. Das klingt verrückt, ist aber der Schlüssel zur Quantenberechnung. Stell dir vor, du könntest alle Seiten eines Buchs gleichzeitig lesen.",
-    markingDescription: "Der gesuchte Zustand bekommt ein negatives Vorzeichen. An der Wahrscheinlichkeit ändert sich noch nichts, aber dieses Vorzeichen wird gleich wichtig.",
-    amplificationDescription: "Hier passiert die Magie: Die Zustände mit Plus und der markierte Zustand mit Minus heben sich teilweise auf. Das Ergebnis? Der gesuchte Zustand wird stärker, alle anderen werden schwächer.",
-    measurementDescription: "Jetzt messen wir. Die Überlagerung bricht zusammen und wir bekommen ein konkretes Ergebnis. Mit hoher Wahrscheinlichkeit ist es genau der Zustand, den wir gesucht haben.",
+    superpositionDescription: "Jetzt passiert etwas Besonderes: Jedes Qubit ist gleichzeitig 0 UND 1. Das klingt ungewöhnlich, ist aber der Schlüssel zur Quantenberechnung. Stell dir vor, du könntest alle Seiten eines Buchs gleichzeitig lesen.",
+    markingDescription: "Der gesuchte Zustand bekommt ein negatives Vorzeichen. An der Wahrscheinlichkeit ändert sich noch nichts, aber dieses Vorzeichen wird im nächsten Schritt wichtig.",
+    amplificationDescription: "Hier passiert die eigentliche Berechnung: Die Zustände mit positiven und negativen Vorzeichen überlagern sich. Das Ergebnis ist, dass der gesuchte Zustand stärker wird, während alle anderen schwächer werden.",
+    measurementDescription: "Jetzt messen wir. Die Überlagerung kollabiert und wir erhalten ein konkretes Ergebnis. Mit hoher Wahrscheinlichkeit ist es genau der Zustand, den wir gesucht haben.",
     
     // Bloch Sphere
     blochSphere: "Blochkugel",
     blochDescription: "Zeigt den Zustand eines einzelnen Qubits",
-    blochHint: "Klick auf die Gatter um zu sehen, wie sie das Qubit verändern. Du kannst die Kugel auch drehen.",
+    blochHint: "Klicke auf die Gatter um zu sehen, wie sie das Qubit verändern. Du kannst die Kugel auch drehen.",
     currentState: "Aktueller Zustand",
     
     // Probabilities
@@ -67,10 +67,10 @@ export const translations = {
     
     // Gate Legend
     gateLegend: "Was bedeuten die Symbole?",
-    hadamardGate: "H = Erzeugt Überlagerung",
-    pauliXGate: "X = Dreht 0 zu 1 und umgekehrt",
-    controlledZ: "CZ = Verbindet zwei Qubits",
-    measurementGate: "M = Messung",
+    hadamardGate: "H: Erzeugt Überlagerung",
+    pauliXGate: "X: Dreht 0 zu 1 und umgekehrt",
+    controlledZ: "CZ: Verbindet zwei Qubits",
+    measurementGate: "M: Messung",
     
     // Info
     optimalIterations: "Optimale Durchläufe",
@@ -79,7 +79,7 @@ export const translations = {
     // Bloch Sphere Grid
     qubitStates: "Qubitzustände",
     entangled: "Verschränkt",
-    entangledHint: "Die Qubits sind verbunden. Man kann sie nicht mehr einzeln beschreiben.",
+    entangledHint: "Die Qubits sind miteinander verbunden. Man kann sie nicht mehr einzeln beschreiben.",
     blochGridDescription: "Jede Kugel zeigt ein Qubit",
     
     // LOQC
@@ -94,21 +94,21 @@ export const translations = {
     detector: "Detektor",
     photonSource: "Lichtquelle",
     
-    // Theorie - EINFACH ERKLÄRT
+    // Theorie
     diracTitle: "Die Schreibweise",
     diracExplanation: "Physiker schreiben Quantenzustände in einer speziellen Form:",
-    ketExplanation: "Das Zeichen |0> oder |1> beschreibt einen Zustand. Die senkrechten Striche sind einfach Klammern.",
-    braExplanation: "Wenn wir messen wollen, drehen wir die Klammer um: <0| bedeutet wir prüfen ob das Ergebnis 0 ist.",
-    braketExplanation: "Schreibt man beides zusammen <0|1>, berechnet man wie wahrscheinlich ein bestimmtes Messergebnis ist.",
+    ketExplanation: "Das Zeichen |0⟩ oder |1⟩ beschreibt einen Zustand. Die senkrechten Striche sind einfach Klammern.",
+    braExplanation: "Wenn wir messen wollen, drehen wir die Klammer um: ⟨0| bedeutet wir prüfen ob das Ergebnis 0 ist.",
+    braketExplanation: "Schreibt man beides zusammen ⟨0|1⟩, berechnet man wie wahrscheinlich ein bestimmtes Messergebnis ist.",
     normalizationRule: "Alle Wahrscheinlichkeiten zusammen ergeben immer 100 Prozent.",
     
-    // Polarisation - EINFACH
+    // Polarisation
     jonesTitle: "Polarisation als Qubit",
     jonesExplanation: "In einem photonischen Computer trägt die Schwingungsrichtung des Lichts die Information:",
-    horizontalPol: "Horizontal schwingendes Licht bedeutet 0",
-    verticalPol: "Vertikal schwingendes Licht bedeutet 1",
+    horizontalPol: "Horizontal schwingendes Licht entspricht 0",
+    verticalPol: "Vertikal schwingendes Licht entspricht 1",
     diagonalPol: "Diagonal schwingendes Licht ist beides gleichzeitig, also eine Überlagerung",
-    antidiagonalPol: "Die andere Diagonale ist auch eine Überlagerung, aber mit anderem Vorzeichen",
+    antidiagonalPol: "Die andere Diagonale ist ebenfalls eine Überlagerung, aber mit anderem Vorzeichen",
     
     // Mehrere Qubits
     tensorTitle: "Mehrere Qubits zusammen",
@@ -116,16 +116,16 @@ export const translations = {
     tensorExample: "2 Qubits können 00, 01, 10 und 11 gleichzeitig sein. Das sind 4 Möglichkeiten.",
     tensorDimension: "3 Qubits haben 8 Möglichkeiten, 4 Qubits haben 16. Die Zahl verdoppelt sich mit jedem Qubit.",
     
-    // Verschränkung - EINFACH
+    // Verschränkung
     bellTitle: "Verschränkung",
     bellExplanation: "Verschränkte Qubits sind wie zwei Würfel, die immer die gleiche Zahl zeigen, egal wie weit sie voneinander entfernt sind:",
-    bellPhiPlus: "Beide Qubits messen entweder 0 oder 1, aber immer das Gleiche",
-    bellPhiMinus: "Auch hier immer gleich, aber mit einem technischen Unterschied",
+    bellPhiPlus: "Beide Qubits ergeben entweder 0 oder 1, aber immer das Gleiche",
+    bellPhiMinus: "Ebenfalls immer gleich, aber mit einem technischen Unterschied",
     bellPsiPlus: "Hier messen sie immer das Gegenteil voneinander",
     bellPsiMinus: "Auch gegenteilig, wieder mit technischem Unterschied",
     bellNonlocal: "Das Besondere: Wenn du eins misst, weißt du sofort was das andere ist. Einstein nannte das spukhafte Fernwirkung.",
     
-    // Phase - EINFACH
+    // Phase
     phaseTitle: "Wellen verstärken und auslöschen",
     phaseExplanation: "Quantenzustände verhalten sich wie Wellen. Wellen können sich verstärken oder auslöschen:",
     phaseFormula: "Jeder Zustand hat neben der Wahrscheinlichkeit auch eine Phase, wie der Zeitpunkt einer Welle.",
@@ -134,24 +134,24 @@ export const translations = {
     phaseGrover: "Grover nutzt genau das: Der gesuchte Zustand bekommt eine andere Phase und wird dadurch verstärkt.",
     eulerFormula: "Die Phase beschreibt man mit Winkeln, wie bei einem Kreis",
     
-    // LOQC Komponenten - EINFACH
+    // LOQC Komponenten
     spdcTitle: "Wie erzeugt man einzelne Lichtteilchen?",
-    spdcExplanation: "Ein starker Laserstrahl trifft auf einen speziellen Kristall. Manchmal spaltet sich ein Lichtteilchen dabei in zwei auf. Diese zwei Teilchen sind automatisch verschränkt.",
-    spdcProbabilistic: "Das passiert nicht bei jedem Versuch. Man muss warten bis es klappt.",
+    spdcExplanation: "Ein starker Laserstrahl trifft auf einen speziellen Kristall. Gelegentlich spaltet sich ein Lichtteilchen dabei in zwei auf. Diese zwei Teilchen sind automatisch verschränkt.",
+    spdcProbabilistic: "Das passiert nicht bei jedem Versuch. Man muss warten bis es funktioniert.",
     
     snspdsTitle: "Wie erkennt man ein einzelnes Lichtteilchen?",
-    snspdsExplanation: "Supraleitende Drähte bei minus 271 Grad. Wenn ein Lichtteilchen auftrifft, wird der Draht kurz warm und ein Stromsignal entsteht.",
+    snspdsExplanation: "Supraleitende Drähte bei etwa minus 271 Grad Celsius. Wenn ein Lichtteilchen auftrifft, wird der Draht kurz warm und ein Stromsignal entsteht.",
     snspdsEfficiency: "Diese Detektoren erkennen über 95 Prozent aller Lichtteilchen.",
     
     beamSplitterTitle: "Was macht ein Strahlteiler?",
-    beamSplitterExplanation: "Ein halbdurchsichtiger Spiegel. Ein Lichtteilchen geht mit 50 Prozent Chance durch und mit 50 Prozent wird es reflektiert. Im Quantenfall: Es macht beides gleichzeitig.",
+    beamSplitterExplanation: "Ein halbdurchsichtiger Spiegel. Ein Lichtteilchen geht mit 50 Prozent Chance durch und mit 50 Prozent wird es reflektiert. Im Quantenfall macht es beides gleichzeitig.",
     
     wavePlateTitle: "Was macht eine Wellenplatte?",
     wavePlateExplanation: "Ein spezielles Glas, das die Schwingungsrichtung des Lichts dreht:",
     halfWavePlate: "Die halbe Wellenplatte kann horizontal zu vertikal drehen und umgekehrt",
-    quarterWavePlate: "Die Viertelwellenplatte macht aus gerader Schwingung eine kreisende",
+    quarterWavePlate: "Die Viertelwellenplatte macht aus gerader Schwingung eine kreisförmige",
     
-    // Gatter - EINFACH
+    // Gatter
     pauliGatesTitle: "Die wichtigsten Operationen",
     pauliIdentity: "I: Macht gar nichts, der Zustand bleibt wie er ist",
     pauliXDetail: "X: Wie ein NOT in einem normalen Computer. Dreht 0 zu 1 und 1 zu 0",
@@ -164,13 +164,13 @@ export const translations = {
     hadamardSelfInverse: "Wenn du es zweimal anwendest, bist du wieder am Anfang",
     hadamardBloch: "Auf der Blochkugel sieht das aus wie eine halbe Drehung",
     
-    // Kohärenz - EINFACH
+    // Kohärenz
     coherenceTitle: "Wie lange hält die Überlagerung?",
     coherenceExplanation: "Ein Qubit bleibt nur eine bestimmte Zeit in Überlagerung. Danach verliert es seine Quanteneigenschaften.",
     decoherenceExplanation: "Jede Störung von außen, wie Wärme oder Strahlung, zerstört die Überlagerung schneller.",
     photonAdvantage: "Lichtteilchen haben einen Vorteil: Sie interagieren kaum mit ihrer Umgebung und bleiben daher länger stabil.",
     
-    // Bloch-Kugel - EINFACH
+    // Blochkugel
     blochDetails: "Die Blochkugel verstehen",
     blochParametrization: "Jeder Punkt auf der Kugeloberfläche ist ein möglicher Zustand des Qubits",
     blochTheta: "Oben ist 0, unten ist 1, am Äquator ist es eine Mischung aus beiden zu gleichen Teilen",
@@ -183,10 +183,10 @@ export const translations = {
     title: "Grover's Search Algorithm",
     subtitle: "Quantum Search Visualized",
     
-    // What is Grover? (NEW - explained at the top)
+    // What is Grover?
     groverIntro: "What does this algorithm do?",
-    groverExplanation: "Imagine searching for a specific phone number in a phone book with 1000 entries. Normally you check about 500 entries on average. Grover's algorithm finds the number in only about 30 steps. That's the quantum advantage.",
-    groverHowItWorks: "How does it work? The algorithm uses two tricks: First it considers all possible answers at once (superposition). Then it amplifies the correct answer step by step until it becomes most likely.",
+    groverExplanation: "Imagine searching for a specific phone number in a phone book with 1000 entries. Normally you would check about 500 entries on average. Grover's algorithm finds the number in only about 30 steps. That is the quantum advantage.",
+    groverHowItWorks: "The algorithm uses two tricks: First it considers all possible answers at once (superposition). Then it amplifies the correct answer step by step until it becomes most likely.",
     
     // Configuration
     configuration: "Configuration",
@@ -204,12 +204,12 @@ export const translations = {
     measurement: "Measurement",
     iteration: "Iteration",
     
-    // Step descriptions - SIMPLE AND CLEAR
+    // Step descriptions
     initDescription: "All qubits start at 0. This is our starting point, like a computer that just turned on.",
-    superpositionDescription: "Now something special happens: Each qubit is 0 AND 1 at the same time. Sounds crazy, but this is the key to quantum computing. Imagine reading all pages of a book at once.",
-    markingDescription: "The target state gets a minus sign. The probabilities stay the same for now, but this minus sign becomes important next.",
-    amplificationDescription: "Here's where the magic happens: The states with plus and the marked state with minus partially cancel out. The result? The target state gets stronger, all others get weaker.",
-    measurementDescription: "Now we measure. The superposition collapses and we get a concrete result. With high probability it's exactly the state we were looking for.",
+    superpositionDescription: "Now something special happens: Each qubit is 0 AND 1 at the same time. This sounds unusual, but it is the key to quantum computing. Imagine reading all pages of a book at once.",
+    markingDescription: "The target state receives a minus sign. The probabilities stay the same for now, but this minus sign becomes important in the next step.",
+    amplificationDescription: "Here is where the actual computation happens: The states with positive and negative signs interfere with each other. The result is that the target state becomes stronger, while all others become weaker.",
+    measurementDescription: "Now we measure. The superposition collapses and we obtain a concrete result. With high probability it is exactly the state we were looking for.",
     
     // Bloch Sphere
     blochSphere: "Bloch Sphere",
@@ -246,10 +246,10 @@ export const translations = {
     
     // Gate Legend
     gateLegend: "What do the symbols mean?",
-    hadamardGate: "H = Creates superposition",
-    pauliXGate: "X = Flips 0 to 1 and back",
-    controlledZ: "CZ = Connects two qubits",
-    measurementGate: "M = Measurement",
+    hadamardGate: "H: Creates superposition",
+    pauliXGate: "X: Flips 0 to 1 and back",
+    controlledZ: "CZ: Connects two qubits",
+    measurementGate: "M: Measurement",
     
     // Info
     optimalIterations: "Optimal Iterations",
@@ -258,7 +258,7 @@ export const translations = {
     // Bloch Sphere Grid
     qubitStates: "Qubit States",
     entangled: "Entangled",
-    entangledHint: "The qubits are connected. You can't describe them separately anymore.",
+    entangledHint: "The qubits are connected to each other. You cannot describe them separately anymore.",
     blochGridDescription: "Each sphere shows one qubit",
     
     // LOQC
@@ -273,29 +273,29 @@ export const translations = {
     detector: "Detector",
     photonSource: "Light Source",
     
-    // Theory - SIMPLY EXPLAINED
-    diracTitle: "The notation",
+    // Theory
+    diracTitle: "The Notation",
     diracExplanation: "Physicists write quantum states in a special format:",
-    ketExplanation: "The symbol |0> or |1> describes a state. The vertical bars are just brackets.",
-    braExplanation: "When we want to measure, we flip the bracket: <0| means we check if the result is 0.",
-    braketExplanation: "Write both together <0|1> and you calculate how likely a certain measurement result is.",
+    ketExplanation: "The symbol |0⟩ or |1⟩ describes a state. The vertical bars are simply brackets.",
+    braExplanation: "When we want to measure, we flip the bracket: ⟨0| means we check if the result is 0.",
+    braketExplanation: "Write both together ⟨0|1⟩ and you calculate how likely a certain measurement result is.",
     normalizationRule: "All probabilities together always add up to 100 percent.",
     
-    // Polarization - SIMPLE
-    jonesTitle: "Polarization as qubit",
+    // Polarization
+    jonesTitle: "Polarization as Qubit",
     jonesExplanation: "In a photonic computer, the oscillation direction of light carries the information:",
-    horizontalPol: "Horizontally oscillating light means 0",
-    verticalPol: "Vertically oscillating light means 1",
+    horizontalPol: "Horizontally oscillating light represents 0",
+    verticalPol: "Vertically oscillating light represents 1",
     diagonalPol: "Diagonally oscillating light is both at once, a superposition",
     antidiagonalPol: "The other diagonal is also a superposition, but with different sign",
     
-    // Multi-Qubit - SIMPLE
-    tensorTitle: "Multiple qubits together",
+    // Multi Qubit
+    tensorTitle: "Multiple Qubits Together",
     tensorExplanation: "With more qubits you can represent more states at once:",
-    tensorExample: "2 qubits can be 00, 01, 10 and 11 at the same time. That's 4 possibilities.",
+    tensorExample: "2 qubits can be 00, 01, 10 and 11 at the same time. That is 4 possibilities.",
     tensorDimension: "3 qubits have 8 possibilities, 4 qubits have 16. The number doubles with each qubit.",
     
-    // Entanglement - SIMPLE
+    // Entanglement
     bellTitle: "Entanglement",
     bellExplanation: "Entangled qubits are like two dice that always show the same number, no matter how far apart they are:",
     bellPhiPlus: "Both qubits measure either 0 or 1, but always the same",
@@ -304,34 +304,34 @@ export const translations = {
     bellPsiMinus: "Also opposite, again with technical difference",
     bellNonlocal: "The special thing: When you measure one, you instantly know what the other is. Einstein called this spooky action at a distance.",
     
-    // Phase - SIMPLE
-    phaseTitle: "Waves amplifying and canceling",
+    // Phase
+    phaseTitle: "Waves Amplifying and Canceling",
     phaseExplanation: "Quantum states behave like waves. Waves can amplify or cancel each other:",
     phaseFormula: "Each state has not just probability but also a phase, like the timing of a wave.",
-    constructiveInterference: "Same phase: The waves add up and get stronger",
+    constructiveInterference: "Same phase: The waves add up and become stronger",
     destructiveInterference: "Opposite phase: The waves cancel out",
-    phaseGrover: "Grover uses exactly this: The target state gets a different phase and thereby gets amplified.",
+    phaseGrover: "Grover uses exactly this: The target state receives a different phase and thereby becomes amplified.",
     eulerFormula: "You describe the phase with angles, like on a circle",
     
-    // LOQC Components - SIMPLE
+    // LOQC Components
     spdcTitle: "How do you create single light particles?",
-    spdcExplanation: "A strong laser beam hits a special crystal. Sometimes a light particle splits into two. These two particles are automatically entangled.",
-    spdcProbabilistic: "This doesn't happen every try. You have to wait until it works.",
+    spdcExplanation: "A strong laser beam hits a special crystal. Occasionally a light particle splits into two. These two particles are automatically entangled.",
+    spdcProbabilistic: "This does not happen every try. You have to wait until it works.",
     
     snspdsTitle: "How do you detect a single light particle?",
-    snspdsExplanation: "Superconducting wires at minus 271 degrees. When a light particle hits, the wire briefly warms up and creates an electrical signal.",
+    snspdsExplanation: "Superconducting wires at about minus 271 degrees Celsius. When a light particle hits, the wire briefly warms up and creates an electrical signal.",
     snspdsEfficiency: "These detectors catch over 95 percent of all light particles.",
     
     beamSplitterTitle: "What does a beam splitter do?",
-    beamSplitterExplanation: "A half-transparent mirror. A light particle has 50 percent chance to pass through and 50 percent to be reflected. In quantum: It does both at once.",
+    beamSplitterExplanation: "A semitransparent mirror. A light particle has 50 percent chance to pass through and 50 percent to be reflected. In the quantum case it does both at once.",
     
     wavePlateTitle: "What does a wave plate do?",
     wavePlateExplanation: "A special glass that rotates the oscillation direction of light:",
     halfWavePlate: "The half wave plate can rotate horizontal to vertical and back",
     quarterWavePlate: "The quarter wave plate turns linear oscillation into circular",
     
-    // Gates - SIMPLE
-    pauliGatesTitle: "The main operations",
+    // Gates
+    pauliGatesTitle: "The Main Operations",
     pauliIdentity: "I: Does nothing, the state stays as it is",
     pauliXDetail: "X: Like NOT in a normal computer. Flips 0 to 1 and 1 to 0",
     pauliYDetail: "Y: A combination of X and Z",
@@ -340,19 +340,19 @@ export const translations = {
     hadamardTitle: "The Hadamard Gate",
     hadamardMatrix: "The most important gate for superpositions",
     hadamardAction: "Turns 0 into a superposition of 0 and 1. Turns a superposition back into 0 or 1.",
-    hadamardSelfInverse: "If you apply it twice, you're back at the start",
+    hadamardSelfInverse: "If you apply it twice, you are back at the start",
     hadamardBloch: "On the Bloch sphere this looks like a half rotation",
     
-    // Coherence - SIMPLE
+    // Coherence
     coherenceTitle: "How long does superposition last?",
     coherenceExplanation: "A qubit only stays in superposition for a limited time. After that it loses its quantum properties.",
     decoherenceExplanation: "Any disturbance from outside, like heat or radiation, destroys the superposition faster.",
     photonAdvantage: "Light particles have an advantage: They barely interact with their environment and therefore stay stable longer.",
     
-    // Bloch Sphere - SIMPLE
-    blochDetails: "Understanding the Bloch sphere",
+    // Bloch Sphere
+    blochDetails: "Understanding the Bloch Sphere",
     blochParametrization: "Every point on the sphere surface is a possible state of the qubit",
-    blochTheta: "Top is 0, bottom is 1, at the equator it's a 50/50 superposition",
+    blochTheta: "Top is 0, bottom is 1, at the equator it is a 50/50 superposition",
     blochPhi: "The position on the equator shows the phase",
     blochGates: "Every quantum operation rotates the point on the sphere",
   }

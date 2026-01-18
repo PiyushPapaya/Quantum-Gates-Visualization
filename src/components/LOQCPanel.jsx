@@ -198,30 +198,30 @@ const PhotonSource = ({ x, y, active }) => (
 const gateToLOQC = {
   H: {
     name: 'Hadamard',
-    optical: 'λ/2-Wellenplatte @ 22.5°',
-    opticalEN: 'λ/2 Wave Plate @ 22.5°',
+    optical: 'λ/2 Wellenplatte bei 22.5°',
+    opticalEN: 'λ/2 Wave Plate at 22.5°',
     component: (x, y, active) => <WavePlate x={x} y={y} angle="22.5" label="λ/2 (H)" active={active} />,
-    description: 'Bringt das Photon in einen Überlagerungs-Zustand (halb 0, halb 1)',
+    description: 'Bringt das Photon in einen Überlagerungszustand (halb 0, halb 1)',
     descriptionEN: 'Puts the photon into a superposition state (half 0, half 1)'
   },
   X: {
-    name: 'Pauli-X',
-    optical: 'λ/2-Wellenplatte @ 45°',
-    opticalEN: 'λ/2 Wave Plate @ 45°',
+    name: 'Pauli X',
+    optical: 'λ/2 Wellenplatte bei 45°',
+    opticalEN: 'λ/2 Wave Plate at 45°',
     component: (x, y, active) => <WavePlate x={x} y={y} angle="45" label="λ/2 (X)" active={active} />,
     description: 'Kippt den Zustand um: 0 wird zu 1, 1 wird zu 0',
     descriptionEN: 'Flips the state: 0 becomes 1, 1 becomes 0'
   },
   Z: {
-    name: 'Pauli-Z',
-    optical: 'λ/2-Wellenplatte @ 0°',
-    opticalEN: 'λ/2 Wave Plate @ 0°',
+    name: 'Pauli Z',
+    optical: 'λ/2 Wellenplatte bei 0°',
+    opticalEN: 'λ/2 Wave Plate at 0°',
     component: (x, y, active) => <WavePlate x={x} y={y} angle="0" label="λ/2 (Z)" active={active} />,
-    description: 'Ändert das Vorzeichen der 1-Komponente (wichtig für Interferenz)',
+    description: 'Ändert das Vorzeichen der 1 Komponente (wichtig für Interferenz)',
     descriptionEN: 'Changes the sign of the 1 component (important for interference)'
   },
   CZ: {
-    name: 'Controlled-Z',
+    name: 'Controlled Z',
     optical: 'Polarisierender Strahlteiler',
     opticalEN: 'Polarizing Beam Splitter',
     component: (x, y, active) => <BeamSplitter x={x} y={y} label="PBS (CZ)" active={active} />,
@@ -229,9 +229,9 @@ const gateToLOQC = {
     descriptionEN: 'Makes two photons interact with each other'
   },
   MCZ: {
-    name: 'Multi-Controlled-Z',
-    optical: 'Nichtlinearer Kristall + PBS',
-    opticalEN: 'Nonlinear Crystal + PBS',
+    name: 'Multi Controlled Z',
+    optical: 'Nichtlinearer Kristall und PBS',
+    opticalEN: 'Nonlinear Crystal and PBS',
     component: (x, y, active) => (
       <g>
         <NonlinearCrystal x={x - 40} y={y} active={active} />
@@ -252,21 +252,21 @@ const LOQCPanel = memo(({ stepPhase, currentGates, translations, language, isDar
 
   // Theme classes
   const theme = {
-    card: isDark ? 'bg-slate-900/80 border-slate-700/50 backdrop-blur-sm' : 'bg-white/90 border-gray-200/80 backdrop-blur-sm',
+    card: isDark ? 'bg-slate-900/90 border-slate-700/60 backdrop-blur-sm' : 'bg-white/95 border-gray-200/90 backdrop-blur-sm',
     header: isDark 
-      ? 'from-purple-900/50 to-indigo-900/50 hover:from-purple-900/70 hover:to-indigo-900/70'
+      ? 'from-purple-900/60 to-indigo-900/60 hover:from-purple-900/80 hover:to-indigo-900/80'
       : 'from-purple-50 to-indigo-50 hover:from-purple-100 hover:to-indigo-100',
-    text: isDark ? 'text-gray-100' : 'text-gray-900',
-    textMuted: isDark ? 'text-slate-400' : 'text-gray-500',
-    textSubtle: isDark ? 'text-slate-500' : 'text-gray-600',
-    border: isDark ? 'border-slate-700/50' : 'border-gray-100',
-    badge: isDark ? 'text-purple-400 bg-purple-900/50' : 'text-purple-600 bg-purple-100',
-    iconColor: isDark ? 'text-purple-400' : 'text-purple-600',
-    infoBox: isDark ? 'bg-blue-900/30 border-blue-800/50' : 'bg-blue-50 border-blue-100',
-    infoText: isDark ? 'text-blue-300' : 'text-blue-800',
-    svgBg: isDark ? 'bg-slate-800' : 'bg-gray-50',
-    gateCard: isDark ? 'bg-slate-800 border-slate-700/50' : 'bg-white border-gray-200/80',
-    gateTag: isDark ? 'bg-indigo-900/50 text-indigo-300' : 'bg-indigo-100 text-indigo-700',
+    text: isDark ? 'text-white' : 'text-gray-900',
+    textMuted: isDark ? 'text-slate-300' : 'text-gray-600',
+    textSubtle: isDark ? 'text-slate-400' : 'text-gray-700',
+    border: isDark ? 'border-slate-700/60' : 'border-gray-200/80',
+    badge: isDark ? 'text-purple-300 bg-purple-900/60' : 'text-purple-700 bg-purple-100',
+    iconColor: isDark ? 'text-purple-300' : 'text-purple-600',
+    infoBox: isDark ? 'bg-blue-900/40 border-blue-700/60' : 'bg-blue-50 border-blue-200/80',
+    infoText: isDark ? 'text-blue-200' : 'text-blue-900',
+    svgBg: isDark ? 'bg-slate-800/90' : 'bg-gray-50',
+    gateCard: isDark ? 'bg-slate-800/90 border-slate-700/60' : 'bg-white border-gray-200/90',
+    gateTag: isDark ? 'bg-indigo-900/60 text-indigo-200' : 'bg-indigo-100 text-indigo-800',
   };
 
   // Determine active gates based on step phase

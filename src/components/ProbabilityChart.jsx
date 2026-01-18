@@ -18,17 +18,17 @@ const ProbabilityChart = ({ probabilities, amplitudes, searchTarget, numQubits, 
 
   // Theme classes
   const theme = {
-    card: isDark ? 'bg-slate-900/80 border-slate-700/50 backdrop-blur-sm' : 'bg-white/90 border-gray-200/80 backdrop-blur-sm',
-    text: isDark ? 'text-gray-100' : 'text-gray-900',
-    textMuted: isDark ? 'text-slate-400' : 'text-gray-500',
-    textSubtle: isDark ? 'text-slate-500' : 'text-gray-600',
-    border: isDark ? 'border-slate-700/50' : 'border-gray-100',
-    barBg: isDark ? 'bg-slate-700/80' : 'bg-gray-200',
-    stateBg: isDark ? 'bg-slate-800/80 border-slate-700/50' : 'bg-gray-50/90 border-gray-200/80',
-    targetBg: isDark ? 'bg-blue-900/40 border-blue-500/60' : 'bg-blue-50/90 border-blue-400/80',
-    negativeBg: isDark ? 'bg-red-900/30 border-red-700/50' : 'bg-red-50 border-red-200',
-    targetLegend: isDark ? 'bg-blue-900/40 border-blue-500/60' : 'bg-blue-100 border-blue-300',
-    negativeLegend: isDark ? 'bg-red-900/30 border-red-700/50' : 'bg-red-50 border-red-200',
+    card: isDark ? 'bg-slate-900/90 border-slate-700/60 backdrop-blur-sm' : 'bg-white/95 border-gray-200/90 backdrop-blur-sm',
+    text: isDark ? 'text-white' : 'text-gray-900',
+    textMuted: isDark ? 'text-slate-300' : 'text-gray-600',
+    textSubtle: isDark ? 'text-slate-400' : 'text-gray-700',
+    border: isDark ? 'border-slate-700/60' : 'border-gray-200/80',
+    barBg: isDark ? 'bg-slate-700/90' : 'bg-gray-200',
+    stateBg: isDark ? 'bg-slate-800/90 border-slate-700/60' : 'bg-gray-50/95 border-gray-200/90',
+    targetBg: isDark ? 'bg-blue-900/50 border-blue-500/70' : 'bg-blue-50/95 border-blue-400/90',
+    negativeBg: isDark ? 'bg-red-900/40 border-red-700/60' : 'bg-red-50 border-red-200',
+    targetLegend: isDark ? 'bg-blue-900/50 border-blue-500/70' : 'bg-blue-100 border-blue-300',
+    negativeLegend: isDark ? 'bg-red-900/40 border-red-700/60' : 'bg-red-50 border-red-200',
   };
 
   return (

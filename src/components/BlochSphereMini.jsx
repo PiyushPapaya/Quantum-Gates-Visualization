@@ -124,17 +124,17 @@ const BlochSphereMini = memo(({
   // Theme classes
   const theme = {
     card: isEntangled 
-      ? (isDark ? 'bg-amber-900/30 border-amber-700/50' : 'bg-amber-50 border-amber-200')
-      : (isDark ? 'bg-slate-800/80 border-slate-700/50' : 'bg-white/90 border-gray-200/80'),
+      ? (isDark ? 'bg-amber-900/40 border-amber-700/60' : 'bg-amber-50 border-amber-200')
+      : (isDark ? 'bg-slate-800/90 border-slate-700/60' : 'bg-white/95 border-gray-200/90'),
     header: isEntangled
-      ? (isDark ? 'bg-amber-900/50 border-amber-700/50' : 'bg-amber-100 border-amber-200')
-      : (isDark ? 'bg-slate-800 border-slate-700/50' : 'bg-gray-50 border-gray-100'),
-    headerText: isDark ? 'text-gray-200' : 'text-gray-700',
-    stateText: isEntangled ? (isDark ? 'text-amber-400' : 'text-amber-600') : 'text-blue-500',
-    entangledBg: isDark ? 'from-amber-900/30 to-amber-900/50' : 'from-amber-50 to-amber-100',
-    entangledText: isDark ? 'text-amber-400' : 'text-amber-700',
-    footer: isDark ? 'bg-slate-800 border-slate-700/50' : 'bg-gray-50 border-gray-100',
-    footerText: isDark ? 'text-slate-400' : 'text-gray-500',
+      ? (isDark ? 'bg-amber-900/60 border-amber-700/60' : 'bg-amber-100 border-amber-200')
+      : (isDark ? 'bg-slate-800/90 border-slate-700/60' : 'bg-gray-50 border-gray-100'),
+    headerText: isDark ? 'text-white' : 'text-gray-800',
+    stateText: isEntangled ? (isDark ? 'text-amber-300' : 'text-amber-700') : 'text-blue-500',
+    entangledBg: isDark ? 'from-amber-900/40 to-amber-900/60' : 'from-amber-50 to-amber-100',
+    entangledText: isDark ? 'text-amber-300' : 'text-amber-800',
+    footer: isDark ? 'bg-slate-800/90 border-slate-700/60' : 'bg-gray-50 border-gray-100',
+    footerText: isDark ? 'text-slate-300' : 'text-gray-600',
   };
 
   return (

@@ -27,17 +27,17 @@ const CollapsibleSection = memo(({ title, icon: Icon, children, defaultOpen = fa
     amber: {
       gradient: isDark ? 'from-amber-900/50 to-orange-900/50' : 'from-amber-50 to-orange-50',
       hover: isDark ? 'hover:from-amber-900/70 hover:to-orange-900/70' : 'hover:from-amber-100 hover:to-orange-100',
-      icon: isDark ? 'text-amber-400' : 'text-amber-600',
-      border: isDark ? 'border-amber-800' : 'border-amber-200',
+      icon: isDark ? 'text-amber-300' : 'text-amber-700',
+      border: isDark ? 'border-amber-700/60' : 'border-amber-200',
     },
   };
   
   const color = colors[accentColor];
   const theme = {
-    text: isDark ? 'text-gray-100' : 'text-gray-900',
-    textMuted: isDark ? 'text-gray-400' : 'text-gray-500',
-    border: isDark ? 'border-gray-700' : 'border-gray-200',
-    bg: isDark ? 'bg-gray-800/50' : 'bg-gray-50',
+    text: isDark ? 'text-white' : 'text-gray-900',
+    textMuted: isDark ? 'text-slate-300' : 'text-gray-600',
+    border: isDark ? 'border-slate-700/60' : 'border-gray-200/80',
+    bg: isDark ? 'bg-slate-800/90' : 'bg-gray-50',
   };
 
   return (
@@ -89,17 +89,17 @@ const TheoryPanel = memo(({ translations, language, isDark = false, currentPhase
   const isDE = language === 'de';
 
   const theme = {
-    card: isDark ? 'bg-slate-900/80 border-slate-700/50 backdrop-blur-sm' : 'bg-white/90 border-gray-200/80 backdrop-blur-sm',
-    text: isDark ? 'text-gray-100' : 'text-gray-900',
-    textMuted: isDark ? 'text-slate-400' : 'text-gray-500',
-    textSubtle: isDark ? 'text-slate-500' : 'text-gray-600',
-    border: isDark ? 'border-slate-700/50' : 'border-gray-200',
+    card: isDark ? 'bg-slate-900/90 border-slate-700/60 backdrop-blur-sm' : 'bg-white/95 border-gray-200/90 backdrop-blur-sm',
+    text: isDark ? 'text-white' : 'text-gray-900',
+    textMuted: isDark ? 'text-slate-300' : 'text-gray-600',
+    textSubtle: isDark ? 'text-slate-400' : 'text-gray-700',
+    border: isDark ? 'border-slate-700/60' : 'border-gray-200/80',
     header: isDark 
-      ? 'from-indigo-900/50 to-purple-900/50 hover:from-indigo-900/70 hover:to-purple-900/70'
+      ? 'from-indigo-900/60 to-purple-900/60 hover:from-indigo-900/80 hover:to-purple-900/80'
       : 'from-indigo-50 to-purple-50 hover:from-indigo-100 hover:to-purple-100',
-    iconColor: isDark ? 'text-indigo-400' : 'text-indigo-600',
-    badge: isDark ? 'text-indigo-400 bg-indigo-900/50' : 'text-indigo-600 bg-indigo-100',
-    infoBg: isDark ? 'bg-slate-800' : 'bg-gray-50',
+    iconColor: isDark ? 'text-indigo-300' : 'text-indigo-600',
+    badge: isDark ? 'text-indigo-300 bg-indigo-900/60' : 'text-indigo-700 bg-indigo-100',
+    infoBg: isDark ? 'bg-slate-800/90' : 'bg-gray-50',
   };
 
   return (
