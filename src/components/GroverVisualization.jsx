@@ -7,6 +7,7 @@ import BlochSphereMini from './BlochSphereMini';
 import QuantumCircuit from './QuantumCircuit';
 import ProbabilityChart from './ProbabilityChart';
 import LOQCPanel from './LOQCPanel';
+import TheoryPanel from './TheoryPanel';
 import { translations } from '../translations';
 
 // Flag components for language toggle
@@ -512,6 +513,14 @@ const GroverVisualization = () => {
               translations={t}
               language={language}
               isDark={isDark}
+            />
+
+            {/* Theory Panel - Erweiterte theoretische Grundlagen */}
+            <TheoryPanel
+              translations={t}
+              language={language}
+              isDark={isDark}
+              currentPhase={stepInfo.phase}
             />
           </div>
 

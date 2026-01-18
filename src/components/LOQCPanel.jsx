@@ -395,6 +395,96 @@ const LOQCPanel = memo(({ stepPhase, currentGates, translations, language, isDar
             </div>
           )}
 
+          {/* Detailed Component Explanations - NEU */}
+          <div className={`mt-3 sm:mt-4 pt-3 sm:pt-4 border-t ${theme.border}`}>
+            <h4 className={`text-xs font-semibold ${theme.textSubtle} uppercase tracking-wide mb-2 sm:mb-3`}>
+              {isDE ? 'LOQC-Komponenten im Detail' : 'LOQC Components in Detail'}
+            </h4>
+            
+            <div className="grid gap-2 sm:gap-3">
+              {/* SPDC - Photonenquelle */}
+              <div className={`${theme.gateCard} border rounded-lg p-2 sm:p-3`}>
+                <div className="flex items-center gap-2 mb-1">
+                  <span className={`w-5 h-5 sm:w-6 sm:h-6 bg-red-500 rounded flex items-center justify-center text-white text-xs font-bold`}>
+                    S
+                  </span>
+                  <span className={`text-xs sm:text-sm font-medium ${theme.text}`}>
+                    {isDE ? 'SPDC (Einzelphotonenquelle)' : 'SPDC (Single Photon Source)'}
+                  </span>
+                </div>
+                <p className={`text-xs ${theme.textSubtle} mb-1`}>
+                  {isDE 
+                    ? 'Spontaneous Parametric Down-Conversion: Ein hochenergetisches Photon wird in einem nichtlinearen Kristall (BBO/KDP) in zwei verschränkte Photonen niedrigerer Energie gespalten.'
+                    : 'Spontaneous Parametric Down-Conversion: A high-energy photon splits into two entangled lower-energy photons in a nonlinear crystal (BBO/KDP).'}
+                </p>
+                <div className={`text-xs ${isDark ? 'text-amber-400' : 'text-amber-600'} italic`}>
+                  ⚠️ {isDE ? 'Probabilistisch — Photonenpaar-Erzeugung ist zufällig' : 'Probabilistic — photon pair generation is random'}
+                </div>
+              </div>
+
+              {/* Beam Splitter */}
+              <div className={`${theme.gateCard} border rounded-lg p-2 sm:p-3`}>
+                <div className="flex items-center gap-2 mb-1">
+                  <span className={`w-5 h-5 sm:w-6 sm:h-6 bg-amber-500 rounded flex items-center justify-center text-white text-xs font-bold`}>
+                    BS
+                  </span>
+                  <span className={`text-xs sm:text-sm font-medium ${theme.text}`}>
+                    {isDE ? 'Strahlteiler (Beam Splitter)' : 'Beam Splitter'}
+                  </span>
+                </div>
+                <p className={`text-xs ${theme.textSubtle} mb-1`}>
+                  {isDE 
+                    ? 'Ein halb-durchlässiger Spiegel, der ein Photon in eine Superposition zweier Pfade bringt.'
+                    : 'A half-silvered mirror that puts a photon into a superposition of two paths.'}
+                </p>
+                <div className={`text-xs font-mono ${isDark ? 'text-blue-400' : 'text-blue-600'}`}>
+                  |1,0⟩ → (|1,0⟩ + i|0,1⟩)/√2
+                </div>
+              </div>
+
+              {/* Wellenplatten */}
+              <div className={`${theme.gateCard} border rounded-lg p-2 sm:p-3`}>
+                <div className="flex items-center gap-2 mb-1">
+                  <span className={`w-5 h-5 sm:w-6 sm:h-6 bg-blue-500 rounded flex items-center justify-center text-white text-xs font-bold`}>
+                    λ
+                  </span>
+                  <span className={`text-xs sm:text-sm font-medium ${theme.text}`}>
+                    {isDE ? 'Wellenplatten (λ/2, λ/4)' : 'Wave Plates (λ/2, λ/4)'}
+                  </span>
+                </div>
+                <p className={`text-xs ${theme.textSubtle} mb-1`}>
+                  {isDE 
+                    ? 'Doppelbrechende Kristalle mit verschiedenen Brechungsindizes für verschiedene Polarisationsrichtungen.'
+                    : 'Birefringent crystals with different refractive indices for different polarization directions.'}
+                </p>
+                <div className={`text-xs ${theme.textMuted} space-y-0.5`}>
+                  <p>• <strong>λ/2:</strong> {isDE ? 'Rotiert Polarisation um 2×Plattenwinkel (z.B. H↔V)' : 'Rotates polarization by 2× plate angle (e.g., H↔V)'}</p>
+                  <p>• <strong>λ/4:</strong> {isDE ? 'Wandelt linear → zirkular' : 'Converts linear → circular'}</p>
+                </div>
+              </div>
+
+              {/* SNSPDs */}
+              <div className={`${theme.gateCard} border rounded-lg p-2 sm:p-3`}>
+                <div className="flex items-center gap-2 mb-1">
+                  <span className={`w-5 h-5 sm:w-6 sm:h-6 bg-gray-700 rounded flex items-center justify-center text-yellow-400 text-xs font-bold`}>
+                    D
+                  </span>
+                  <span className={`text-xs sm:text-sm font-medium ${theme.text}`}>
+                    {isDE ? 'SNSPDs (Detektoren)' : 'SNSPDs (Detectors)'}
+                  </span>
+                </div>
+                <p className={`text-xs ${theme.textSubtle} mb-1`}>
+                  {isDE 
+                    ? 'Superconducting Nanowire Single-Photon Detectors: Supraleitende Nanodrähte bei ~2K. Ein absorbiertes Photon erzeugt einen "Hot Spot" und unterbricht kurzzeitig die Supraleitung.'
+                    : 'Superconducting Nanowire Single-Photon Detectors: Superconducting nanowires at ~2K. An absorbed photon creates a "hot spot" and briefly breaks superconductivity.'}
+                </p>
+                <div className={`text-xs ${isDark ? 'text-green-400' : 'text-green-600'}`}>
+                  ✓ {isDE ? 'Effizienz: >95%, Zeitauflösung: ~50 ps' : 'Efficiency: >95%, Time resolution: ~50 ps'}
+                </div>
+              </div>
+            </div>
+          </div>
+
           {/* Legend */}
           <div className={`mt-3 sm:mt-4 pt-3 sm:pt-4 border-t ${theme.border}`}>
             <h4 className={`text-xs font-semibold ${theme.textSubtle} uppercase tracking-wide mb-2 sm:mb-3`}>
