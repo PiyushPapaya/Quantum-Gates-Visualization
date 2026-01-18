@@ -1,14 +1,14 @@
 import React from 'react';
 
 const QuantumCircuit = ({ numQubits, step, totalSteps, searchTarget, optimalIterations, isDark = false }) => {
-  const lineSpacing = 45;
-  const startY = 35;
-  const gateSize = 32;
-  const startX = 60;
+  const lineSpacing = 50;
+  const startY = 40;
+  const gateSize = 36;
+  const startX = 70;
   
   // Theme colors
-  const lineColor = isDark ? '#4b5563' : '#cbd5e1';
-  const labelColor = isDark ? '#9ca3af' : '#64748b';
+  const lineColor = isDark ? '#475569' : '#cbd5e1';
+  const labelColor = isDark ? '#94a3b8' : '#64748b';
   
   const gates = [];
   let currentX = startX;
@@ -107,25 +107,52 @@ const QuantumCircuit = ({ numQubits, step, totalSteps, searchTarget, optimalIter
   return (
     <div className="overflow-x-auto">
       <svg width={svgWidth} height={svgHeight} viewBox={`0 0 ${svgWidth} ${svgHeight}`} className="min-w-full">
+        {/* Background gradient for dark mode */}
+        {isDark && (
+          <defs>
+            <linearGradient id="gateGradientH" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#818cf8" />
+              <stop offset="100%" stopColor="#6366f1" />
+            </linearGradient>
+            <linearGradient id="gateGradientX" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#fbbf24" />
+              <stop offset="100%" stopColor="#f59e0b" />
+            </linearGradient>
+            <linearGradient id="gateGradientM" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#f472b6" />
+              <stop offset="100%" stopColor="#ec4899" />
+            </linearGradient>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+              <feMerge>
+                <feMergeNode in="coloredBlur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+        )}
+        
         {/* Qubit lines */}
         {Array.from({ length: numQubits }, (_, i) => {
           const y = startY + i * lineSpacing;
           return (
             <g key={`qubit-${i}`}>
               <line
-                x1="25"
+                x1="30"
                 y1={y}
-                x2={svgWidth - 15}
+                x2={svgWidth - 20}
                 y2={y}
                 stroke={lineColor}
-                strokeWidth="2"
+                strokeWidth="2.5"
+                strokeLinecap="round"
               />
               <text
-                x="8"
-                y={y + 4}
+                x="12"
+                y={y + 5}
                 fill={labelColor}
-                fontSize="11"
-                fontFamily="ui-monospace, monospace"
+                fontSize="13"
+                fontFamily="'JetBrains Mono', ui-monospace, monospace"
+                fontWeight="500"
               >
                 q{i}
               </text>
@@ -138,26 +165,26 @@ const QuantumCircuit = ({ numQubits, step, totalSteps, searchTarget, optimalIter
           if (gate.type === 'H') {
             const y = startY + gate.qubit * lineSpacing;
             return (
-              <g key={`gate-${idx}`}>
+              <g key={`gate-${idx}`} className={gate.active ? 'animate-pulse' : ''}>
                 <rect
                   x={gate.x - gateSize / 2}
                   y={y - gateSize / 2}
                   width={gateSize}
                   height={gateSize}
-                  fill={gate.active ? '#6366f1' : '#818cf8'}
+                  fill={isDark ? 'url(#gateGradientH)' : (gate.active ? '#6366f1' : '#818cf8')}
                   stroke={gate.active ? '#4338ca' : '#6366f1'}
                   strokeWidth="2"
-                  rx="4"
-                  className={gate.active ? 'animate-pulse' : ''}
+                  rx="8"
+                  filter={gate.active ? 'url(#glow)' : undefined}
                 />
                 <text
                   x={gate.x}
                   y={y + 5}
                   fill="#ffffff"
-                  fontSize="14"
+                  fontSize="15"
                   fontWeight="bold"
                   textAnchor="middle"
-                  fontFamily="ui-sans-serif, system-ui, sans-serif"
+                  fontFamily="'Inter', system-ui, sans-serif"
                 >
                   H
                 </text>
@@ -168,26 +195,26 @@ const QuantumCircuit = ({ numQubits, step, totalSteps, searchTarget, optimalIter
             const color = gate.variant === 'mark' ? '#f59e0b' : '#10b981';
             const darkColor = gate.variant === 'mark' ? '#d97706' : '#059669';
             return (
-              <g key={`gate-${idx}`}>
+              <g key={`gate-${idx}`} className={gate.active ? 'animate-pulse' : ''}>
                 <rect
                   x={gate.x - gateSize / 2}
                   y={y - gateSize / 2}
                   width={gateSize}
                   height={gateSize}
-                  fill={gate.active ? color : color}
+                  fill={isDark && gate.variant === 'mark' ? 'url(#gateGradientX)' : color}
                   stroke={gate.active ? darkColor : color}
                   strokeWidth="2"
-                  rx="4"
-                  className={gate.active ? 'animate-pulse' : ''}
+                  rx="8"
+                  filter={gate.active ? 'url(#glow)' : undefined}
                 />
                 <text
                   x={gate.x}
                   y={y + 5}
                   fill="#ffffff"
-                  fontSize="14"
+                  fontSize="15"
                   fontWeight="bold"
                   textAnchor="middle"
-                  fontFamily="ui-sans-serif, system-ui, sans-serif"
+                  fontFamily="'Inter', system-ui, sans-serif"
                 >
                   X
                 </text>
@@ -198,21 +225,23 @@ const QuantumCircuit = ({ numQubits, step, totalSteps, searchTarget, optimalIter
             const minY = startY + Math.min(...qubits) * lineSpacing;
             const maxY = startY + Math.max(...qubits) * lineSpacing;
             return (
-              <g key={`gate-${idx}`}>
+              <g key={`gate-${idx}`} className={gate.active ? 'animate-pulse' : ''}>
                 <line
                   x1={gate.x}
                   y1={minY}
                   x2={gate.x}
                   y2={maxY}
                   stroke={gate.active ? '#3b82f6' : '#60a5fa'}
-                  strokeWidth="2"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  filter={gate.active ? 'url(#glow)' : undefined}
                 />
                 {qubits.map((q, i) => (
                   <circle
                     key={i}
                     cx={gate.x}
                     cy={startY + q * lineSpacing}
-                    r="6"
+                    r="8"
                     fill={gate.active ? '#3b82f6' : '#60a5fa'}
                     stroke={gate.active ? '#1d4ed8' : '#3b82f6'}
                     strokeWidth="2"
@@ -220,11 +249,12 @@ const QuantumCircuit = ({ numQubits, step, totalSteps, searchTarget, optimalIter
                 ))}
                 <text
                   x={gate.x}
-                  y={minY - 12}
+                  y={minY - 15}
                   fill={labelColor}
-                  fontSize="9"
+                  fontSize="10"
+                  fontWeight="500"
                   textAnchor="middle"
-                  fontFamily="ui-sans-serif, system-ui, sans-serif"
+                  fontFamily="'Inter', system-ui, sans-serif"
                 >
                   {gate.type}
                 </text>
@@ -233,30 +263,33 @@ const QuantumCircuit = ({ numQubits, step, totalSteps, searchTarget, optimalIter
           } else if (gate.type === 'M') {
             const y = startY + gate.qubit * lineSpacing;
             return (
-              <g key={`gate-${idx}`}>
+              <g key={`gate-${idx}`} className={gate.active ? 'animate-pulse' : ''}>
                 <rect
                   x={gate.x - gateSize / 2}
                   y={y - gateSize / 2}
                   width={gateSize}
                   height={gateSize}
-                  fill="#ec4899"
+                  fill={isDark ? 'url(#gateGradientM)' : '#ec4899'}
                   stroke="#db2777"
                   strokeWidth="2"
-                  rx="4"
+                  rx="8"
+                  filter={gate.active ? 'url(#glow)' : undefined}
                 />
                 <path
-                  d={`M ${gate.x - 8} ${y + 5} Q ${gate.x} ${y - 5} ${gate.x + 8} ${y + 5}`}
+                  d={`M ${gate.x - 9} ${y + 6} Q ${gate.x} ${y - 6} ${gate.x + 9} ${y + 6}`}
                   stroke="#ffffff"
-                  strokeWidth="2"
+                  strokeWidth="2.5"
                   fill="none"
+                  strokeLinecap="round"
                 />
                 <line
                   x1={gate.x}
-                  y1={y - 5}
-                  x2={gate.x + 5}
-                  y2={y - 10}
+                  y1={y - 6}
+                  x2={gate.x + 6}
+                  y2={y - 12}
                   stroke="#ffffff"
-                  strokeWidth="2"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
                 />
               </g>
             );

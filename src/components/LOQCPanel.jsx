@@ -201,32 +201,32 @@ const gateToLOQC = {
     optical: 'λ/2-Wellenplatte @ 22.5°',
     opticalEN: 'λ/2 Wave Plate @ 22.5°',
     component: (x, y, active) => <WavePlate x={x} y={y} angle="22.5" label="λ/2 (H)" active={active} />,
-    description: 'Dreht die Polarisationsebene um 45°, erzeugt Superposition aus |H⟩ und |V⟩',
-    descriptionEN: 'Rotates polarization by 45°, creates superposition of |H⟩ and |V⟩'
+    description: 'Bringt das Photon in einen Überlagerungs-Zustand (halb 0, halb 1)',
+    descriptionEN: 'Puts the photon into a superposition state (half 0, half 1)'
   },
   X: {
     name: 'Pauli-X',
     optical: 'λ/2-Wellenplatte @ 45°',
     opticalEN: 'λ/2 Wave Plate @ 45°',
     component: (x, y, active) => <WavePlate x={x} y={y} angle="45" label="λ/2 (X)" active={active} />,
-    description: 'Dreht Polarisation um 90°, tauscht |H⟩ ↔ |V⟩',
-    descriptionEN: 'Rotates polarization by 90°, swaps |H⟩ ↔ |V⟩'
+    description: 'Kippt den Zustand um: 0 wird zu 1, 1 wird zu 0',
+    descriptionEN: 'Flips the state: 0 becomes 1, 1 becomes 0'
   },
   Z: {
     name: 'Pauli-Z',
     optical: 'λ/2-Wellenplatte @ 0°',
     opticalEN: 'λ/2 Wave Plate @ 0°',
     component: (x, y, active) => <WavePlate x={x} y={y} angle="0" label="λ/2 (Z)" active={active} />,
-    description: 'Fügt π-Phasenverschiebung zu |V⟩ hinzu',
-    descriptionEN: 'Adds π phase shift to |V⟩ component'
+    description: 'Ändert das Vorzeichen der 1-Komponente (wichtig für Interferenz)',
+    descriptionEN: 'Changes the sign of the 1 component (important for interference)'
   },
   CZ: {
     name: 'Controlled-Z',
     optical: 'Polarisierender Strahlteiler',
     opticalEN: 'Polarizing Beam Splitter',
     component: (x, y, active) => <BeamSplitter x={x} y={y} label="PBS (CZ)" active={active} />,
-    description: 'Trennt H/V-Polarisationen, ermöglicht bedingte Phase durch Pfadinterferenz',
-    descriptionEN: 'Separates H/V polarizations, enables conditional phase via path interference'
+    description: 'Lässt zwei Photonen miteinander wechselwirken',
+    descriptionEN: 'Makes two photons interact with each other'
   },
   MCZ: {
     name: 'Multi-Controlled-Z',
@@ -239,8 +239,8 @@ const gateToLOQC = {
         <line x1={x - 20} y1={y} x2={x + 5} y2={y} stroke="#a855f7" strokeWidth="2" strokeDasharray="4,2"/>
       </g>
     ),
-    description: 'Nutzt χ²-Nichtlinearität für Multi-Photon-Wechselwirkung',
-    descriptionEN: 'Uses χ² nonlinearity for multi-photon interaction'
+    description: 'Ermöglicht Wechselwirkung zwischen mehreren Photonen gleichzeitig',
+    descriptionEN: 'Enables interaction between multiple photons at once'
   }
 };
 
@@ -252,20 +252,20 @@ const LOQCPanel = memo(({ stepPhase, currentGates, translations, language, isDar
 
   // Theme classes
   const theme = {
-    card: isDark ? 'bg-gray-900 border-gray-800' : 'bg-white border-gray-200',
+    card: isDark ? 'bg-slate-900/80 border-slate-700/50 backdrop-blur-sm' : 'bg-white/90 border-gray-200/80 backdrop-blur-sm',
     header: isDark 
       ? 'from-purple-900/50 to-indigo-900/50 hover:from-purple-900/70 hover:to-indigo-900/70'
       : 'from-purple-50 to-indigo-50 hover:from-purple-100 hover:to-indigo-100',
     text: isDark ? 'text-gray-100' : 'text-gray-900',
-    textMuted: isDark ? 'text-gray-400' : 'text-gray-500',
-    textSubtle: isDark ? 'text-gray-500' : 'text-gray-600',
-    border: isDark ? 'border-gray-700' : 'border-gray-100',
+    textMuted: isDark ? 'text-slate-400' : 'text-gray-500',
+    textSubtle: isDark ? 'text-slate-500' : 'text-gray-600',
+    border: isDark ? 'border-slate-700/50' : 'border-gray-100',
     badge: isDark ? 'text-purple-400 bg-purple-900/50' : 'text-purple-600 bg-purple-100',
     iconColor: isDark ? 'text-purple-400' : 'text-purple-600',
-    infoBox: isDark ? 'bg-blue-900/30 border-blue-800' : 'bg-blue-50 border-blue-100',
+    infoBox: isDark ? 'bg-blue-900/30 border-blue-800/50' : 'bg-blue-50 border-blue-100',
     infoText: isDark ? 'text-blue-300' : 'text-blue-800',
-    svgBg: isDark ? 'bg-gray-800' : 'bg-gray-50',
-    gateCard: isDark ? 'bg-gray-800 border-gray-700' : 'bg-white border-gray-200',
+    svgBg: isDark ? 'bg-slate-800' : 'bg-gray-50',
+    gateCard: isDark ? 'bg-slate-800 border-slate-700/50' : 'bg-white border-gray-200/80',
     gateTag: isDark ? 'bg-indigo-900/50 text-indigo-300' : 'bg-indigo-100 text-indigo-700',
   };
 
@@ -282,20 +282,20 @@ const LOQCPanel = memo(({ stepPhase, currentGates, translations, language, isDar
   const activeGates = getActiveGates();
 
   return (
-    <div className={`${theme.card} rounded-xl sm:rounded-2xl border shadow-sm overflow-hidden`}>
+    <div className={`${theme.card} rounded-2xl sm:rounded-3xl border shadow-lg overflow-hidden animate-fade-in`} style={{ animationDelay: '300ms' }}>
       {/* Toggle Header */}
       <button
         onClick={() => setIsExpanded(!isExpanded)}
-        className={`w-full px-3 sm:px-4 py-2 sm:py-3 flex items-center justify-between bg-gradient-to-r ${theme.header} transition-colors`}
+        className={`w-full px-4 sm:px-5 py-3 sm:py-4 flex items-center justify-between bg-gradient-to-r ${theme.header} transition-all duration-300`}
       >
-        <div className="flex items-center gap-2">
-          <Lightbulb className={`w-4 h-4 ${theme.iconColor}`} />
-          <span className={`text-xs sm:text-sm font-semibold ${theme.text}`}>
+        <div className="flex items-center gap-2.5">
+          <Lightbulb className={`w-4 h-4 sm:w-5 sm:h-5 ${theme.iconColor}`} />
+          <span className={`text-sm sm:text-base font-semibold ${theme.text} tracking-tight`}>
             {t.loqcTitle || 'Optische Implementierung (LOQC)'}
           </span>
         </div>
-        <div className="flex items-center gap-2">
-          <span className={`text-xs ${theme.badge} px-2 py-0.5 rounded-full hidden sm:inline`}>
+        <div className="flex items-center gap-2.5">
+          <span className={`text-xs sm:text-sm ${theme.badge} px-2.5 py-1 rounded-full hidden sm:inline font-medium`}>
             {t.loqcLabel || 'Linear Optical QC'}
           </span>
           {isExpanded ? (
@@ -308,13 +308,13 @@ const LOQCPanel = memo(({ stepPhase, currentGates, translations, language, isDar
 
       {/* Expanded Content */}
       {isExpanded && (
-        <div className={`p-3 sm:p-4 border-t ${theme.border}`}>
+        <div className={`p-4 sm:p-5 border-t ${theme.border}`}>
           {/* Info Box */}
-          <div className={`${theme.infoBox} border rounded-lg p-2 sm:p-3 mb-3 sm:mb-4`}>
-            <p className={`text-xs ${theme.infoText} leading-relaxed`}>
+          <div className={`${theme.infoBox} border rounded-xl p-3 sm:p-4 mb-4 sm:mb-5`}>
+            <p className={`text-xs sm:text-sm ${theme.infoText} leading-relaxed`}>
               {isDE 
-                ? '💡 In LOQC werden Qubits durch Photonen-Polarisation kodiert: |0⟩ = |H⟩ (horizontal), |1⟩ = |V⟩ (vertikal). Quantengatter werden durch optische Elemente realisiert.'
-                : '💡 In LOQC, qubits are encoded in photon polarization: |0⟩ = |H⟩ (horizontal), |1⟩ = |V⟩ (vertical). Quantum gates are realized using optical elements.'
+                ? 'Hier siehst du, wie man Quanten-Operationen mit Licht umsetzt. Das Photon schwingt entweder waagerecht (0) oder senkrecht (1). Die optischen Bauteile verändern diese Schwingungsrichtung.'
+                : 'Here you can see how quantum operations work with light. A photon vibrates either horizontally (0) or vertically (1). The optical components change this vibration direction.'
               }
             </p>
           </div>
@@ -396,116 +396,147 @@ const LOQCPanel = memo(({ stepPhase, currentGates, translations, language, isDar
           )}
 
           {/* Detailed Component Explanations - NEU */}
-          <div className={`mt-3 sm:mt-4 pt-3 sm:pt-4 border-t ${theme.border}`}>
-            <h4 className={`text-xs font-semibold ${theme.textSubtle} uppercase tracking-wide mb-2 sm:mb-3`}>
-              {isDE ? 'LOQC-Komponenten im Detail' : 'LOQC Components in Detail'}
+          <div className={`mt-2 sm:mt-3 pt-2 sm:pt-3 border-t ${theme.border}`}>
+            <h4 className={`text-xs font-semibold ${theme.textSubtle} uppercase tracking-wide mb-2`}>
+              {isDE ? 'Bauteile erklärt' : 'Components explained'}
             </h4>
             
-            <div className="grid gap-2 sm:gap-3">
-              {/* SPDC - Photonenquelle */}
-              <div className={`${theme.gateCard} border rounded-lg p-2 sm:p-3`}>
+            <div className="grid gap-2">
+              {/* BBO/KDP Kristalle */}
+              <div className={`${theme.gateCard} border rounded-lg p-2`}>
                 <div className="flex items-center gap-2 mb-1">
-                  <span className={`w-5 h-5 sm:w-6 sm:h-6 bg-red-500 rounded flex items-center justify-center text-white text-xs font-bold`}>
-                    S
+                  <span className={`w-5 h-5 bg-purple-500 rounded flex items-center justify-center text-white text-xs font-bold`}>
+                    χ²
                   </span>
-                  <span className={`text-xs sm:text-sm font-medium ${theme.text}`}>
-                    {isDE ? 'SPDC (Einzelphotonenquelle)' : 'SPDC (Single Photon Source)'}
+                  <span className={`text-xs font-medium ${theme.text}`}>
+                    {isDE ? 'BBO und KDP Kristalle' : 'BBO and KDP Crystals'}
                   </span>
                 </div>
                 <p className={`text-xs ${theme.textSubtle} mb-1`}>
                   {isDE 
-                    ? 'Spontaneous Parametric Down-Conversion: Ein hochenergetisches Photon wird in einem nichtlinearen Kristall (BBO/KDP) in zwei verschränkte Photonen niedrigerer Energie gespalten.'
-                    : 'Spontaneous Parametric Down-Conversion: A high-energy photon splits into two entangled lower-energy photons in a nonlinear crystal (BBO/KDP).'}
+                    ? 'BBO (Beta-Bariumborat) und KDP (Kaliumdihydrogenphosphat) sind spezielle Kristalle mit nichtlinearen optischen Eigenschaften. Wenn starkes Licht durch sie hindurchgeht, kann ein Photon in zwei Photonen mit halber Energie aufgespalten werden.'
+                    : 'BBO (Beta-Barium Borate) and KDP (Potassium Dihydrogen Phosphate) are special crystals with nonlinear optical properties. When strong light passes through, one photon can split into two photons with half the energy.'}
                 </p>
-                <div className={`text-xs ${isDark ? 'text-amber-400' : 'text-amber-600'} italic`}>
-                  ⚠️ {isDE ? 'Probabilistisch — Photonenpaar-Erzeugung ist zufällig' : 'Probabilistic — photon pair generation is random'}
+                <div className={`text-xs ${isDark ? 'text-purple-400' : 'text-purple-600'} font-medium`}>
+                  {isDE ? 'Die entstehenden Photonenpaare sind automatisch verschränkt!' : 'The resulting photon pairs are automatically entangled!'}
+                </div>
+              </div>
+
+              {/* SPDC - Photonenquelle */}
+              <div className={`${theme.gateCard} border rounded-lg p-2`}>
+                <div className="flex items-center gap-2 mb-1">
+                  <span className={`w-5 h-5 bg-red-500 rounded flex items-center justify-center text-white text-xs font-bold`}>
+                    S
+                  </span>
+                  <span className={`text-xs font-medium ${theme.text}`}>
+                    {isDE ? 'SPDC Photonenquelle' : 'SPDC Photon Source'}
+                  </span>
+                </div>
+                <p className={`text-xs ${theme.textSubtle} mb-1`}>
+                  {isDE 
+                    ? 'SPDC steht für "Spontane Parametrische Abwärtskonversion". Ein Laser schickt Photonen durch einen BBO-Kristall. Zufällig spaltet sich manchmal ein Photon in zwei auf. Diese zwei sind dann verschränkt und können für Quantenberechnungen genutzt werden.'
+                    : 'SPDC stands for "Spontaneous Parametric Down-Conversion". A laser sends photons through a BBO crystal. Randomly, one photon sometimes splits into two. These two are then entangled and can be used for quantum computations.'}
+                </p>
+                <div className={`text-xs ${isDark ? 'text-amber-400' : 'text-amber-600'} italic font-medium`}>
+                  {isDE ? 'Hinweis: Nur etwa 1 von 10 Milliarden Photonen spaltet sich auf!' : 'Note: Only about 1 in 10 billion photons splits!'}
                 </div>
               </div>
 
               {/* Beam Splitter */}
-              <div className={`${theme.gateCard} border rounded-lg p-2 sm:p-3`}>
+              <div className={`${theme.gateCard} border rounded-lg p-2`}>
                 <div className="flex items-center gap-2 mb-1">
-                  <span className={`w-5 h-5 sm:w-6 sm:h-6 bg-amber-500 rounded flex items-center justify-center text-white text-xs font-bold`}>
+                  <span className={`w-5 h-5 bg-amber-500 rounded flex items-center justify-center text-white text-xs font-bold`}>
                     BS
                   </span>
-                  <span className={`text-xs sm:text-sm font-medium ${theme.text}`}>
-                    {isDE ? 'Strahlteiler (Beam Splitter)' : 'Beam Splitter'}
+                  <span className={`text-xs font-medium ${theme.text}`}>
+                    {isDE ? 'Strahlteiler' : 'Beam Splitter'}
                   </span>
                 </div>
-                <p className={`text-xs ${theme.textSubtle} mb-1`}>
+                <p className={`text-xs ${theme.textSubtle}`}>
                   {isDE 
-                    ? 'Ein halb-durchlässiger Spiegel, der ein Photon in eine Superposition zweier Pfade bringt.'
-                    : 'A half-silvered mirror that puts a photon into a superposition of two paths.'}
+                    ? 'Ein halbdurchlässiger Spiegel. Das Photon geht gleichzeitig beide Wege, solange niemand misst. Das erzeugt Superposition.'
+                    : 'A half-transparent mirror. The photon takes both paths at once, as long as no one measures. This creates superposition.'}
                 </p>
-                <div className={`text-xs font-mono ${isDark ? 'text-blue-400' : 'text-blue-600'}`}>
-                  |1,0⟩ → (|1,0⟩ + i|0,1⟩)/√2
-                </div>
               </div>
 
               {/* Wellenplatten */}
-              <div className={`${theme.gateCard} border rounded-lg p-2 sm:p-3`}>
+              <div className={`${theme.gateCard} border rounded-lg p-2`}>
                 <div className="flex items-center gap-2 mb-1">
-                  <span className={`w-5 h-5 sm:w-6 sm:h-6 bg-blue-500 rounded flex items-center justify-center text-white text-xs font-bold`}>
+                  <span className={`w-5 h-5 bg-blue-500 rounded flex items-center justify-center text-white text-xs font-bold`}>
                     λ
                   </span>
-                  <span className={`text-xs sm:text-sm font-medium ${theme.text}`}>
-                    {isDE ? 'Wellenplatten (λ/2, λ/4)' : 'Wave Plates (λ/2, λ/4)'}
+                  <span className={`text-xs font-medium ${theme.text}`}>
+                    {isDE ? 'Wellenplatten' : 'Wave Plates'}
                   </span>
                 </div>
                 <p className={`text-xs ${theme.textSubtle} mb-1`}>
                   {isDE 
-                    ? 'Doppelbrechende Kristalle mit verschiedenen Brechungsindizes für verschiedene Polarisationsrichtungen.'
-                    : 'Birefringent crystals with different refractive indices for different polarization directions.'}
+                    ? 'Dünne Kristallplättchen, die die Schwingungsrichtung des Lichts drehen. Damit kann man den Zustand des Qubits gezielt verändern.'
+                    : 'Thin crystal plates that rotate the vibration direction of light. They let you deliberately change the qubit\'s state.'}
                 </p>
                 <div className={`text-xs ${theme.textMuted} space-y-0.5`}>
-                  <p>• <strong>λ/2:</strong> {isDE ? 'Rotiert Polarisation um 2×Plattenwinkel (z.B. H↔V)' : 'Rotates polarization by 2× plate angle (e.g., H↔V)'}</p>
-                  <p>• <strong>λ/4:</strong> {isDE ? 'Wandelt linear → zirkular' : 'Converts linear → circular'}</p>
+                  <p>• <strong>λ/2:</strong> {isDE ? 'Dreht die Polarisation (z.B. von waagerecht nach senkrecht)' : 'Rotates the polarization (e.g., from horizontal to vertical)'}</p>
+                  <p>• <strong>λ/4:</strong> {isDE ? 'Macht aus gerader Schwingung eine kreisförmige' : 'Turns straight vibration into circular'}</p>
                 </div>
               </div>
 
               {/* SNSPDs */}
-              <div className={`${theme.gateCard} border rounded-lg p-2 sm:p-3`}>
+              <div className={`${theme.gateCard} border rounded-lg p-2`}>
                 <div className="flex items-center gap-2 mb-1">
-                  <span className={`w-5 h-5 sm:w-6 sm:h-6 bg-gray-700 rounded flex items-center justify-center text-yellow-400 text-xs font-bold`}>
+                  <span className={`w-5 h-5 bg-gray-700 rounded flex items-center justify-center text-yellow-400 text-xs font-bold`}>
                     D
                   </span>
-                  <span className={`text-xs sm:text-sm font-medium ${theme.text}`}>
-                    {isDE ? 'SNSPDs (Detektoren)' : 'SNSPDs (Detectors)'}
+                  <span className={`text-xs font-medium ${theme.text}`}>
+                    {isDE ? 'SNSPD Detektoren' : 'SNSPD Detectors'}
                   </span>
                 </div>
                 <p className={`text-xs ${theme.textSubtle} mb-1`}>
                   {isDE 
-                    ? 'Superconducting Nanowire Single-Photon Detectors: Supraleitende Nanodrähte bei ~2K. Ein absorbiertes Photon erzeugt einen "Hot Spot" und unterbricht kurzzeitig die Supraleitung.'
-                    : 'Superconducting Nanowire Single-Photon Detectors: Superconducting nanowires at ~2K. An absorbed photon creates a "hot spot" and briefly breaks superconductivity.'}
+                    ? 'SNSPD steht für "Supraleitender Nanodraht Einzelphotonendetektor". Hauchdünne supraleitende Drähte bei fast absolutem Nullpunkt (etwa minus 270°C). Wenn ein Photon auftrifft, wird der Draht kurz warm und verliert die Supraleitung, was ein messbares Signal erzeugt.'
+                    : 'SNSPD stands for "Superconducting Nanowire Single-Photon Detector". Hair-thin superconducting wires at near absolute zero (about minus 270°C). When a photon hits, the wire briefly warms up and loses superconductivity, creating a measurable signal.'}
                 </p>
-                <div className={`text-xs ${isDark ? 'text-green-400' : 'text-green-600'}`}>
-                  ✓ {isDE ? 'Effizienz: >95%, Zeitauflösung: ~50 ps' : 'Efficiency: >95%, Time resolution: ~50 ps'}
+                <div className={`text-xs ${isDark ? 'text-green-400' : 'text-green-600'} font-medium`}>
+                  {isDE ? 'Erkennen über 95% aller Photonen mit Nanosekunden Reaktionszeit' : 'Detect over 95% of all photons with nanosecond response time'}
                 </div>
+              </div>
+
+              {/* PBS erklärt */}
+              <div className={`${theme.gateCard} border rounded-lg p-2`}>
+                <div className="flex items-center gap-2 mb-1">
+                  <span className={`w-5 h-5 bg-amber-600 rounded flex items-center justify-center text-white text-xs font-bold`}>
+                    P
+                  </span>
+                  <span className={`text-xs font-medium ${theme.text}`}>
+                    {isDE ? 'PBS (Polarisierender Strahlteiler)' : 'PBS (Polarizing Beam Splitter)'}
+                  </span>
+                </div>
+                <p className={`text-xs ${theme.textSubtle}`}>
+                  {isDE 
+                    ? 'Trennt Licht nach seiner Schwingungsrichtung: Horizontal schwingendes Licht geht geradeaus durch, vertikal schwingendes wird nach oben abgelenkt. So kann man die zwei Qubit-Zustände auf verschiedene Pfade schicken.'
+                    : 'Separates light by its oscillation direction: Horizontally oscillating light passes straight through, vertically oscillating is deflected upward. This sends the two qubit states to different paths.'}
+                </p>
               </div>
             </div>
           </div>
 
-          {/* Legend */}
-          <div className={`mt-3 sm:mt-4 pt-3 sm:pt-4 border-t ${theme.border}`}>
-            <h4 className={`text-xs font-semibold ${theme.textSubtle} uppercase tracking-wide mb-2 sm:mb-3`}>
-              {t.loqcLegend || 'Optische Komponenten'}
-            </h4>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 sm:gap-2 text-xs">
-              <div className="flex items-center gap-1.5 sm:gap-2">
-                <div className={`w-5 h-3 sm:w-6 sm:h-4 ${isDark ? 'bg-blue-900/50 border-blue-500' : 'bg-blue-100 border-blue-300'} border rounded`} />
+          {/* Legend - Kompakter */}
+          <div className={`mt-2 pt-2 border-t ${theme.border}`}>
+            <div className="grid grid-cols-4 gap-1 text-xs">
+              <div className="flex items-center gap-1">
+                <div className={`w-4 h-3 ${isDark ? 'bg-blue-900/50 border-blue-500' : 'bg-blue-100 border-blue-300'} border rounded`} />
                 <span className={theme.textSubtle}>λ/2</span>
               </div>
-              <div className="flex items-center gap-1.5 sm:gap-2">
-                <div className={`w-3 h-3 sm:w-4 sm:h-4 ${isDark ? 'bg-amber-900/50 border-amber-500' : 'bg-amber-100 border-amber-400'} border rotate-45`} />
+              <div className="flex items-center gap-1">
+                <div className={`w-3 h-3 ${isDark ? 'bg-amber-900/50 border-amber-500' : 'bg-amber-100 border-amber-400'} border rotate-45`} />
                 <span className={theme.textSubtle}>PBS</span>
               </div>
-              <div className="flex items-center gap-1.5 sm:gap-2">
-                <div className={`w-3 h-3 sm:w-4 sm:h-4 ${isDark ? 'bg-purple-900/50 border-purple-500' : 'bg-purple-100 border-purple-400'} border rounded-sm rotate-45`} />
-                <span className={theme.textSubtle}>χ²</span>
+              <div className="flex items-center gap-1">
+                <div className={`w-3 h-3 ${isDark ? 'bg-purple-900/50 border-purple-500' : 'bg-purple-100 border-purple-400'} border rounded-sm rotate-45`} />
+                <span className={theme.textSubtle}>BBO</span>
               </div>
-              <div className="flex items-center gap-1.5 sm:gap-2">
-                <div className="w-3 h-3 sm:w-4 sm:h-4 bg-gray-800 rounded-sm" />
-                <span className={theme.textSubtle}>D</span>
+              <div className="flex items-center gap-1">
+                <div className="w-3 h-3 bg-gray-800 rounded-sm" />
+                <span className={theme.textSubtle}>Det</span>
               </div>
             </div>
           </div>

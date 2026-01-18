@@ -1,6 +1,7 @@
 import React, { useRef, useMemo, memo } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { OrbitControls, Line, Text } from '@react-three/drei';
+import { Zap } from 'lucide-react';
 import * as THREE from 'three';
 
 // Optimized Bloch Sphere Scene for algorithm visualization
@@ -84,7 +85,7 @@ const BlochScene = memo(({ theta, phi, isEntangled, qubitLabel }) => {
       {/* Entanglement indicator */}
       {isEntangled && (
         <Text position={[0, 0, 0]} fontSize={0.25} color="#f59e0b" anchorX="center">
-          ⚡
+          E
         </Text>
       )}
 
@@ -123,40 +124,40 @@ const BlochSphereMini = memo(({
   // Theme classes
   const theme = {
     card: isEntangled 
-      ? (isDark ? 'bg-amber-900/30 border-amber-700' : 'bg-amber-50 border-amber-200')
-      : (isDark ? 'bg-gray-900 border-gray-800' : 'bg-white border-gray-200'),
+      ? (isDark ? 'bg-amber-900/30 border-amber-700/50' : 'bg-amber-50 border-amber-200')
+      : (isDark ? 'bg-slate-800/80 border-slate-700/50' : 'bg-white/90 border-gray-200/80'),
     header: isEntangled
-      ? (isDark ? 'bg-amber-900/50 border-amber-700' : 'bg-amber-100 border-amber-200')
-      : (isDark ? 'bg-gray-800 border-gray-700' : 'bg-gray-50 border-gray-100'),
+      ? (isDark ? 'bg-amber-900/50 border-amber-700/50' : 'bg-amber-100 border-amber-200')
+      : (isDark ? 'bg-slate-800 border-slate-700/50' : 'bg-gray-50 border-gray-100'),
     headerText: isDark ? 'text-gray-200' : 'text-gray-700',
     stateText: isEntangled ? (isDark ? 'text-amber-400' : 'text-amber-600') : 'text-blue-500',
     entangledBg: isDark ? 'from-amber-900/30 to-amber-900/50' : 'from-amber-50 to-amber-100',
     entangledText: isDark ? 'text-amber-400' : 'text-amber-700',
-    footer: isDark ? 'bg-gray-800 border-gray-700' : 'bg-gray-50 border-gray-100',
-    footerText: isDark ? 'text-gray-400' : 'text-gray-500',
+    footer: isDark ? 'bg-slate-800 border-slate-700/50' : 'bg-gray-50 border-gray-100',
+    footerText: isDark ? 'text-slate-400' : 'text-gray-500',
   };
 
   return (
-    <div className={`rounded-xl border overflow-hidden ${theme.card}`}>
+    <div className={`rounded-2xl border overflow-hidden ${theme.card} transition-all duration-300 hover:scale-[1.02] shadow-md`}>
       {/* Header */}
-      <div className={`px-2 sm:px-3 py-1 sm:py-1.5 border-b ${theme.header}`}>
+      <div className={`px-3 sm:px-4 py-2 sm:py-2.5 border-b ${theme.header}`}>
         <div className="flex items-center justify-between">
-          <span className={`text-xs font-semibold ${theme.headerText}`}>
+          <span className={`text-sm font-semibold ${theme.headerText}`}>
             q{qubitIndex}
           </span>
-          <span className={`text-xs font-mono ${theme.stateText}`}>
+          <span className={`text-sm font-mono font-semibold ${theme.stateText}`}>
             {getStateLabel()}
           </span>
         </div>
       </div>
 
       {/* 3D Canvas */}
-      <div className="h-24 sm:h-32 relative">
+      <div className="h-28 sm:h-36 relative">
         {isEntangled ? (
           <div className={`absolute inset-0 flex items-center justify-center bg-gradient-to-b ${theme.entangledBg}`}>
-            <div className="text-center px-2">
-              <div className="text-xl sm:text-2xl mb-1">⚡</div>
-              <p className={`text-xs ${theme.entangledText} leading-tight`}>
+            <div className="text-center px-3">
+              <Zap className="w-8 h-8 sm:w-10 sm:h-10 text-amber-500 mx-auto mb-2" />
+              <p className={`text-xs sm:text-sm ${theme.entangledText} leading-tight font-medium`}>
                 {t.entangledHint || 'Verschränkt'}
               </p>
             </div>
@@ -175,8 +176,8 @@ const BlochSphereMini = memo(({
 
       {/* Footer with angles */}
       {!isEntangled && (
-        <div className={`px-2 py-1 border-t ${theme.footer}`}>
-          <div className={`flex justify-between text-xs ${theme.footerText} font-mono`}>
+        <div className={`px-3 py-2 border-t ${theme.footer}`}>
+          <div className={`flex justify-between text-xs sm:text-sm ${theme.footerText} font-mono`}>
             <span>θ={((theta / Math.PI) * 180).toFixed(0)}°</span>
             <span>φ={((phi / Math.PI) * 180).toFixed(0)}°</span>
           </div>

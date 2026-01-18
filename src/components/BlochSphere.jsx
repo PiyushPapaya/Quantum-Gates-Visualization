@@ -92,18 +92,41 @@ const BlochSphereScene = ({ theta, phi, isAnimating }) => {
       <Line points={[[-1.3, 0, 0], [1.3, 0, 0]]} color="#94a3b8" lineWidth={1} />
       <Line points={[[0, 0, -1.3], [0, 0, 1.3]]} color="#94a3b8" lineWidth={1} />
 
-      {/* Axis Labels */}
-      <Text position={[0, 1.5, 0]} fontSize={0.2} color="#60a5fa" anchorX="center">
+      {/* Axis Labels - Alle 6 Hauptzustände */}
+      {/* Z-Achse: |0⟩ und |1⟩ */}
+      <Text position={[0, 1.5, 0]} fontSize={0.18} color="#60a5fa" anchorX="center">
         |0⟩
       </Text>
-      <Text position={[0, -1.5, 0]} fontSize={0.2} color="#f472b6" anchorX="center">
+      <Text position={[0, -1.5, 0]} fontSize={0.18} color="#f472b6" anchorX="center">
         |1⟩
       </Text>
-      <Text position={[1.4, 0, 0]} fontSize={0.15} color="#94a3b8" anchorX="center">
+      
+      {/* X-Achse: |+⟩ = |0⟩+|1⟩ und |−⟩ = |0⟩−|1⟩ */}
+      <Text position={[1.5, 0, 0]} fontSize={0.14} color="#10b981" anchorX="center">
         |+⟩
       </Text>
-      <Text position={[-1.4, 0, 0]} fontSize={0.15} color="#94a3b8" anchorX="center">
-        |-⟩
+      <Text position={[1.5, -0.25, 0]} fontSize={0.09} color="#6ee7b7" anchorX="center">
+        (|0⟩+|1⟩)
+      </Text>
+      <Text position={[-1.5, 0, 0]} fontSize={0.14} color="#f59e0b" anchorX="center">
+        |−⟩
+      </Text>
+      <Text position={[-1.5, -0.25, 0]} fontSize={0.09} color="#fcd34d" anchorX="center">
+        (|0⟩−|1⟩)
+      </Text>
+      
+      {/* Y-Achse: |+i⟩ = |0⟩+i|1⟩ und |−i⟩ = |0⟩−i|1⟩ */}
+      <Text position={[0, 0, 1.5]} fontSize={0.14} color="#8b5cf6" anchorX="center">
+        |+i⟩
+      </Text>
+      <Text position={[0, -0.25, 1.5]} fontSize={0.09} color="#c4b5fd" anchorX="center">
+        (|0⟩+i|1⟩)
+      </Text>
+      <Text position={[0, 0, -1.5]} fontSize={0.14} color="#ec4899" anchorX="center">
+        |−i⟩
+      </Text>
+      <Text position={[0, -0.25, -1.5]} fontSize={0.09} color="#f9a8d4" anchorX="center">
+        (|0⟩−i|1⟩)
       </Text>
 
       {/* State Vector Arrow */}
@@ -196,6 +219,48 @@ const BlochSphere = ({ translations, language }) => {
         } else {
           setCurrentState('ψ');
         }
+      } else if (gate === 'Y') {
+        // Pauli-Y: 180° rotation around Y-axis
+        // |0⟩ → i|1⟩, |1⟩ → -i|0⟩
+        setTheta(prev => Math.PI - prev);
+        setPhi(prev => prev + Math.PI / 2);
+        if (Math.abs(theta) < 0.1) {
+          setCurrentState('|1⟩');
+        } else if (Math.abs(theta - Math.PI) < 0.1) {
+          setCurrentState('|0⟩');
+        } else if (Math.abs(theta - Math.PI / 2) < 0.1) {
+          // Am Äquator
+          if (Math.abs(phi) < 0.1) {
+            setCurrentState('|+i⟩');
+          } else if (Math.abs(phi - Math.PI / 2) < 0.1) {
+            setCurrentState('|−⟩');
+          } else if (Math.abs(phi - Math.PI) < 0.1) {
+            setCurrentState('|−i⟩');
+          } else {
+            setCurrentState('|+⟩');
+          }
+        } else {
+          setCurrentState('ψ');
+        }
+      } else if (gate === 'S') {
+        // S-Gate: 90° rotation around Z-axis (Phase Gate)
+        // Adds i to |1⟩ component
+        setPhi(prev => prev + Math.PI / 2);
+        if (Math.abs(theta - Math.PI / 2) < 0.1) {
+          if (Math.abs(phi) < 0.1) {
+            setCurrentState('|+i⟩');
+          } else if (Math.abs(phi - Math.PI / 2) < 0.1) {
+            setCurrentState('|−⟩');
+          } else if (Math.abs(phi - Math.PI) < 0.1) {
+            setCurrentState('|−i⟩');
+          } else {
+            setCurrentState('|+⟩');
+          }
+        } else if (Math.abs(theta) < 0.1 || Math.abs(theta - Math.PI) < 0.1) {
+          // |0⟩ and |1⟩ unchanged
+        } else {
+          setCurrentState('ψ');
+        }
       } else if (gate === 'Z') {
         // Pauli-Z: Phase flip (180° around Z-axis)
         setPhi(prev => prev + Math.PI);
@@ -259,11 +324,11 @@ const BlochSphere = ({ translations, language }) => {
 
       {/* Gate Buttons */}
       <div className="px-4 py-3 border-t border-gray-100">
-        <div className="flex gap-2">
+        <div className="grid grid-cols-3 gap-2 mb-2">
           <button
             onClick={() => applyGate('H')}
             disabled={isAnimating}
-            className="flex-1 px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-300 text-white font-semibold rounded-lg transition-colors"
+            className="px-3 py-2 bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-300 text-white font-semibold rounded-lg transition-colors"
           >
             <span className="text-sm">H</span>
             <span className="block text-xs opacity-75">Hadamard</span>
@@ -271,23 +336,41 @@ const BlochSphere = ({ translations, language }) => {
           <button
             onClick={() => applyGate('X')}
             disabled={isAnimating}
-            className="flex-1 px-4 py-2.5 bg-amber-500 hover:bg-amber-600 disabled:bg-amber-300 text-white font-semibold rounded-lg transition-colors"
+            className="px-3 py-2 bg-amber-500 hover:bg-amber-600 disabled:bg-amber-300 text-white font-semibold rounded-lg transition-colors"
           >
             <span className="text-sm">X</span>
-            <span className="block text-xs opacity-75">Pauli-X</span>
+            <span className="block text-xs opacity-75">Flip</span>
           </button>
+          <button
+            onClick={() => applyGate('Y')}
+            disabled={isAnimating}
+            className="px-3 py-2 bg-rose-500 hover:bg-rose-600 disabled:bg-rose-300 text-white font-semibold rounded-lg transition-colors"
+          >
+            <span className="text-sm">Y</span>
+            <span className="block text-xs opacity-75">Dreh Y</span>
+          </button>
+        </div>
+        <div className="grid grid-cols-3 gap-2">
           <button
             onClick={() => applyGate('Z')}
             disabled={isAnimating}
-            className="flex-1 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 disabled:bg-emerald-300 text-white font-semibold rounded-lg transition-colors"
+            className="px-3 py-2 bg-emerald-600 hover:bg-emerald-700 disabled:bg-emerald-300 text-white font-semibold rounded-lg transition-colors"
           >
             <span className="text-sm">Z</span>
-            <span className="block text-xs opacity-75">Pauli-Z</span>
+            <span className="block text-xs opacity-75">Phase</span>
+          </button>
+          <button
+            onClick={() => applyGate('S')}
+            disabled={isAnimating}
+            className="px-3 py-2 bg-purple-500 hover:bg-purple-600 disabled:bg-purple-300 text-white font-semibold rounded-lg transition-colors"
+          >
+            <span className="text-sm">S</span>
+            <span className="block text-xs opacity-75">90° Phase</span>
           </button>
           <button
             onClick={reset}
             disabled={isAnimating}
-            className="px-4 py-2.5 bg-gray-200 hover:bg-gray-300 disabled:bg-gray-100 text-gray-700 font-semibold rounded-lg transition-colors"
+            className="px-3 py-2 bg-gray-200 hover:bg-gray-300 disabled:bg-gray-100 text-gray-700 font-semibold rounded-lg transition-colors"
           >
             <span className="text-sm">↺</span>
             <span className="block text-xs opacity-75">Reset</span>
