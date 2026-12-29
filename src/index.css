@@ -1,194 +1,82 @@
-/* Import professional fonts */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+@font-face {
+  font-family: 'Atkinson Next';
+  src: url('/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Atkinson Mono';
+  src: url('/fonts/atkinson-hyperlegible-mono-latin-wght-normal.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+/* Colours carry meaning: phase, probability and target each have their own.
+   Everything else is ink on paper. */
 :root {
-  /* Professional color palette */
-  --color-primary: #3b82f6;
-  --color-primary-dark: #2563eb;
-  --color-secondary: #8b5cf6;
-  --color-success: #10b981;
-  --color-warning: #f59e0b;
-  --color-danger: #ef4444;
-  
-  /* Shadows */
-  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-  --shadow-glow: 0 0 20px rgb(59 130 246 / 0.3);
+  color-scheme: light;
+  --paper: 243 245 243;
+  --surface: 255 255 255;
+  --ink: 24 33 29;
+  --muted: 82 96 89;
+  --line: 203 211 206;
+  --phase: 184 62 16;
+  --prob: 14 107 97;
+  --target: 255 210 63;
 }
-
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
+.dark {
+  color-scheme: dark;
+  --paper: 17 22 20;
+  --surface: 26 33 30;
+  --ink: 232 238 234;
+  --muted: 163 177 169;
+  --line: 59 71 65;
+  --phase: 255 148 92;
+  --prob: 92 200 180;
+  --target: 236 190 48;
 }
 
 body {
-  margin: 0;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  letter-spacing: -0.01em;
-  line-height: 1.6;
+  @apply bg-paper text-ink font-sans text-base;
 }
 
-code, .font-mono {
-  font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', 'Courier New', monospace;
-}
-
-/* Smooth transitions for all interactive elements */
-button, a, input, select, textarea {
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-button:focus-visible, a:focus-visible {
-  outline: 2px solid var(--color-primary);
+:focus-visible {
+  outline: 3px solid rgb(var(--ink));
   outline-offset: 2px;
 }
 
-/* Professional card styling */
-.card-elevated {
-  background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 100%);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255,255,255,0.1);
-}
-
-/* Subtle hover lift effect */
-.hover-lift {
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.hover-lift:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-lg);
-}
-
-/* Smooth fade-in animation */
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
+@layer components {
+  .button {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded border border-line bg-surface px-3 font-medium text-ink hover:border-ink disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-line;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+  .button-primary {
+    @apply button border-ink bg-ink text-paper hover:opacity-90;
+  }
+  .button-icon {
+    @apply button w-11 px-0;
+  }
+  .panel {
+    @apply rounded-md border border-line bg-surface p-3 sm:p-5;
+  }
+  .field {
+    @apply min-h-11 rounded border border-line bg-surface px-2 text-ink;
+  }
+  .link {
+    @apply font-medium underline decoration-line decoration-2 underline-offset-4 hover:decoration-ink;
   }
 }
 
-.animate-fade-in {
-  animation: fadeIn 0.3s ease-out forwards;
+input[type='range'] {
+  accent-color: rgb(var(--ink));
 }
 
-/* Subtle pulse for active elements */
-@keyframes subtlePulse {
-  0%, 100% {
-    opacity: 1;
-    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4);
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
   }
-  50% {
-    opacity: 0.95;
-    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0);
-  }
-}
-
-.pulse-subtle {
-  animation: subtlePulse 2s ease-in-out infinite;
-}
-
-/* Professional scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgba(156, 163, 175, 0.4);
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(156, 163, 175, 0.6);
-}
-
-/* Dark-mode overrides for KaTeX (math rendering) */
-.dark-katex .katex,
-.dark-katex .katex * {
-  color: #ffffff !important;
-  fill: #ffffff !important;
-}
-
-/* Ensure SVG elements inside KaTeX also invert */
-.dark-katex .katex svg {
-  filter: brightness(1.2) contrast(1.1);
-}
-
-/* Glass morphism effect */
-.glass {
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}
-
-.glass-dark {
-  background: rgba(15, 23, 42, 0.7);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}
-
-/* Gradient text */
-.gradient-text {
-  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* Button shine effect */
-.btn-shine {
-  position: relative;
-  overflow: hidden;
-}
-
-.btn-shine::after {
-  content: '';
-  position: absolute;
-  top: -50%;
-  left: -50%;
-  width: 200%;
-  height: 200%;
-  background: linear-gradient(
-    to bottom right,
-    rgba(255, 255, 255, 0) 0%,
-    rgba(255, 255, 255, 0.1) 50%,
-    rgba(255, 255, 255, 0) 100%
-  );
-  transform: rotate(45deg) translateX(-100%);
-  transition: transform 0.6s ease;
-}
-
-.btn-shine:hover::after {
-  transform: rotate(45deg) translateX(100%);
-}
-
-/* Smooth number transitions */
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
-}
-
-/* Selection styling */
-::selection {
-  background: rgba(59, 130, 246, 0.3);
-  color: inherit;
 }
