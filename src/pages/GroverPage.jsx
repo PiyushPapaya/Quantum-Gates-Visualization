@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Minus, Pause, Play, Plus, RotateCcw } from 'lucide-react';
-import { basisLabel, halfTurn, probabilities, zeroState } from '../quantum/simulator';
+import { applyFraction, basisLabel, halfTurn, probabilities, zeroState } from '../quantum/simulator';
 import { groverStages, optimalRounds, runGrover } from '../quantum/grover';
 import { circuitFromStages, encodeCircuit } from '../circuit/circuit';
 import { useAnimatedState } from '../hooks/useAnimatedState';
@@ -42,8 +42,13 @@ export default function GroverPage() {
   const lastStep = stages.length + 1;
   const stateIndex = Math.min(step, stages.length);
   const state = states[stateIndex];
-  // Every stage is its own inverse, so halfTurn gives the way from one to the next
-  const shown = useAnimatedState(states, stateIndex, (i, x) => halfTurn(states[i], states[i + 1], x));
+  // The H gates at the start act on each qubit alone, so they are animated one by one.
+  // Every other stage is its own inverse, and halfTurn gives the way from one state to the next.
+  const shown = useAnimatedState(states, stateIndex, (i, x) => (
+    stages[i].phase === 'superposition'
+      ? stages[i].columns[0].reduce((current, op) => applyFraction(current, op, x), states[i])
+      : halfTurn(states[i], states[i + 1], x)
+  ));
   const { shots, runShots, resetShots } = useShots(state);
 
   const isMeasurement = step === lastStep;

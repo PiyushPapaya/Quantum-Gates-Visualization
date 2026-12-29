@@ -1,28 +1,39 @@
 {
-  "name": "grover-visualization",
-  "version": "0.1.0",
+  "name": "quantum-gates-visualization",
+  "version": "1.0.0",
   "type": "module",
   "private": true,
   "dependencies": {
     "@react-three/fiber": "^8.13.0",
-    "katex": "^0.16.9",
+    "katex": "^0.19.4",
     "lucide-react": "^0.294.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "three": "^0.152.0"
   },
   "devDependencies": {
-    "@vitejs/plugin-react": "^4.2.0",
+    "@vitejs/plugin-react": "^6.4.0",
     "autoprefixer": "^10.4.16",
     "postcss": "^8.4.32",
     "tailwindcss": "^3.3.6",
-    "vite": "^5.0.8",
-    "vitest": "^3.2.7"
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
   },
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run"
+  },
+  "license": "MIT",
+  "author": "PiyushPapaya",
+  "description": "Learn Grover's search algorithm by playing with quantum gates in the browser",
+  "homepage": "https://piyushpapaya.github.io/Quantum-Gates-Visualization/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PiyushPapaya/Quantum-Gates-Visualization.git"
+  },
+  "engines": {
+    "node": ">=22.12"
   }
 }

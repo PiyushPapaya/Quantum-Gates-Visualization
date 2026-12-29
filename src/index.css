@@ -40,6 +40,11 @@
   --target: 236 190 48;
 }
 
+/* Keeps focused elements clear of the fixed bar at the bottom of the Grover page */
+html {
+  scroll-padding-bottom: 5rem;
+}
+
 body {
   @apply bg-paper text-ink font-sans text-base;
 }
